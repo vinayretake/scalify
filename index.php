@@ -70,7 +70,7 @@ usort($menuListItems, function ($a, $b) {
 
     <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-WV3N2X" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
-    <div class="fixed bottom-0 right-0 my-6 mx-8 z-50 group hidden opacity-0 pointer-events-none transition | md:block"
+    <div class="fixed bottom-0 right-0 z-50 group opacity-0 pointer-events-none transition my-6 ml-6 mr-8 | sm:my-8 sm:ml-8 sm:mr-12 | lg:my-10 lg:ml-10 lg:mr-16"
         x-data="{
         show: false,
         }" x-on:scroll.window="if (window.scrollY > window.innerHeight / 3) {
@@ -86,7 +86,7 @@ usort($menuListItems, function ($a, $b) {
         'opacity-0 pointer-events-none': !show,
         }">
         <a href="<?php echo BASE_URL . 'contact'; ?>"
-            class="w-28 h-28 relative bg-primary-600 rounded-full flex items-center justify-center group">
+            class="w-20 h-20 | sm:w-24 sm:h-24 | lg:w-28 lg:h-28 relative bg-primary-600 rounded-full flex items-center justify-center group">
             <div class="text-2xl relative top-0.5">
                 👀</div>
             <div class="absolute top-0 left-0 w-full h-full p-2.5 animate-spin-slow">
@@ -745,47 +745,47 @@ usort($menuListItems, function ($a, $b) {
                                             <div class="ease-linear || swiper-wrapper"
                                                 style="transition-duration: 8000ms; transform: translate3d(-3921.5px, 0px, 0px);">
                                                 <?php foreach (array_slice($logos, -4) as $index => $logo): ?>
-                                                <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                                    data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
-                                                    style="width: 356.5px;">
-                                                    <div
-                                                        class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                        <div class="relative rounded-xl overflow-hidden">
-                                                            <img src="<?php echo BASE_URL . $logo; ?>"
-                                                                class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                        data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
+                                                        style="width: 356.5px;">
+                                                        <div
+                                                            class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                            <div class="relative rounded-xl overflow-hidden">
+                                                                <img src="<?php echo BASE_URL . $logo; ?>"
+                                                                    class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
                                                 <?php endforeach;
-foreach ($logos as $index => $logo): ?>
+                                                foreach ($logos as $index => $logo): ?>
 
-                                                <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
-                                                    data-swiper-slide-index="<?php echo $index; ?>"
-                                                    style="width: 356.5px;">
-                                                    <div
-                                                        class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                        <div class="relative rounded-xl overflow-hidden">
-                                                            <img src="<?php echo BASE_URL . $logo; ?>"
-                                                                class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
+                                                        data-swiper-slide-index="<?php echo $index; ?>"
+                                                        style="width: 356.5px;">
+                                                        <div
+                                                            class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                            <div class="relative rounded-xl overflow-hidden">
+                                                                <img src="<?php echo BASE_URL . $logo; ?>"
+                                                                    class="w-176 h-40 | lg:w-144 lg:h-50" />
 
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
                                                 <?php endforeach;
-foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
+                                                foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
 
 
-                                                <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                                    data-swiper-slide-index="<?php echo $index; ?>"
-                                                    style="width: 356.5px;">
-                                                    <div
-                                                        class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                        <div class="relative rounded-xl overflow-hidden">
-                                                            <img src="<?php echo BASE_URL . $logo; ?>"
-                                                                class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                        data-swiper-slide-index="<?php echo $index; ?>"
+                                                        style="width: 356.5px;">
+                                                        <div
+                                                            class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                            <div class="relative rounded-xl overflow-hidden">
+                                                                <img src="<?php echo BASE_URL . $logo; ?>"
+                                                                    class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
                                                 <?php endforeach; ?>
 
                                             </div>
@@ -812,47 +812,47 @@ foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
                                             <div class="ease-linear || swiper-wrapper"
                                                 style="transition-duration: 8000ms; transform: translate3d(-3921.5px, 0px, 0px);">
                                                 <?php foreach (array_slice($logos, -4) as $index => $logo): ?>
-                                                <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                                    data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
-                                                    style="width: 356.5px;">
-                                                    <div
-                                                        class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                        <div class="relative rounded-xl overflow-hidden">
-                                                            <img src="<?php echo BASE_URL . $logo; ?>"
-                                                                class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                        data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
+                                                        style="width: 356.5px;">
+                                                        <div
+                                                            class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                            <div class="relative rounded-xl overflow-hidden">
+                                                                <img src="<?php echo BASE_URL . $logo; ?>"
+                                                                    class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
                                                 <?php endforeach;
-foreach ($logos as $index => $logo): ?>
+                                                foreach ($logos as $index => $logo): ?>
 
-                                                <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
-                                                    data-swiper-slide-index="<?php echo $index; ?>"
-                                                    style="width: 356.5px;">
-                                                    <div
-                                                        class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                        <div class="relative rounded-xl overflow-hidden">
-                                                            <img src="<?php echo BASE_URL . $logo; ?>"
-                                                                class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
+                                                        data-swiper-slide-index="<?php echo $index; ?>"
+                                                        style="width: 356.5px;">
+                                                        <div
+                                                            class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                            <div class="relative rounded-xl overflow-hidden">
+                                                                <img src="<?php echo BASE_URL . $logo; ?>"
+                                                                    class="w-176 h-40 | lg:w-144 lg:h-50" />
 
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
                                                 <?php endforeach;
-foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
+                                                foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
 
 
-                                                <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                                    data-swiper-slide-index="<?php echo $index; ?>"
-                                                    style="width: 356.5px;">
-                                                    <div
-                                                        class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                        <div class="relative rounded-xl overflow-hidden">
-                                                            <img src="<?php echo BASE_URL . $logo; ?>"
-                                                                class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                        data-swiper-slide-index="<?php echo $index; ?>"
+                                                        style="width: 356.5px;">
+                                                        <div
+                                                            class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                            <div class="relative rounded-xl overflow-hidden">
+                                                                <img src="<?php echo BASE_URL . $logo; ?>"
+                                                                    class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
                                                 <?php endforeach; ?>
 
                                             </div>
@@ -893,7 +893,7 @@ foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
                                 </div>
                             </div>
                             <?php endforeach;
-foreach ($logos as $index => $logo): ?>
+                            foreach ($logos as $index => $logo): ?>
 
                             <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
                                 data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
@@ -906,7 +906,7 @@ foreach ($logos as $index => $logo): ?>
                                 </div>
                             </div>
                             <?php endforeach;
-foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
+                            foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
 
 
                             <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
@@ -926,9 +926,10 @@ foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
             </div>
         </div>
     </div>
-    <h2 class="text-2xl | md:text-3xl | xl:text-4xl | 4xl:text-5xl font-sans-primary tracking-tight text-gray-600  | dark:text-grayDark-100 leading-none text-balance justify-center text-center">
+    <h2
+        class="text-2xl | md:text-3xl | xl:text-4xl | 4xl:text-5xl font-sans-primary tracking-tight text-gray-600  | dark:text-grayDark-100 leading-none text-balance justify-center text-center">
         Global Presence
-   </h2>
+    </h2>
     <div class=" w-full pb-10 px-2 | lg:p-16 max-w-full overflow-hidden">
         <!-- Start AndySlider.com BODY section -->
         <div id="andyslider">
@@ -962,39 +963,40 @@ foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
                     <div class="w-full flex flex-wrap justify-between">
                         <div class="px-2 | lg:px-3 xl:px-4 w-full order-1 lg:order-2 lg:w-11/16"
                             x-data="{ active: false }">
-                            <?php foreach ($menuListItems as $item) {?>
-                            <div
-                                class="w-full group border-b border-solid border-gray-400 | dark:border-grayDark-300 || js-cursor-trigger-drag">
-                                <a href="<?php echo BASE_URL . "services/" . strtolower($item["category"]) . '/' . $item["slug"]; ?>"
-                                    class="flex items-center relative w-full transform group py-4 transition-opacity | lg:py-6"
-                                    x-data="{ hover: false }" x-on:mouseenter="hover = true, active = 418463"
-                                    x-on:mouseleave="hover = false, active = false"
-                                    x-bind:class="{'lg:opacity-30' : active && active !== 418463}" x="">
-                                    <div class="relative flex-shrink-0 rotate-001 duration-700 bg-gray-500 translate-z-0 rounded-xl overflow-hidden inline-flex items-center justify-center transition-all transform-gpu h-16 md:h-28 lg:rounded-2xl lg:w-0 3xl:h-40 dark:bg-grayDark-600 w-20 | md:w-36"
-                                        x-bind:class="{'w-20 | md:w-36': hover,'w-20 | md:w-36 | lg:w-0': !hover}">
-                                        <div class="w-full h-full transition-opacity | lg:opacity-0 opacity-100"
-                                            x-bind:class="{'opacity-100': hover,'opacity-100 lg:opacity-0': !hover}">
-                                            <picture>
-                                                <source type="image/webp"
-                                                    srcset="<?php echo BASE_URL . 'assets/images/services/' . $item['image']; ?>?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 400w"
-                                                    sizes="100vw">
-                                                <img src="./images/Bag.jpg"
-                                                    srcset="<?php echo BASE_URL . 'assets/images/services/' . $item['image']; ?>q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 400w"
-                                                    sizes="100vw" alt="Bag"
-                                                    class="w-full h-full absolute top-0 left-0 object-cover object-center"
-                                                    loading="lazy" width="400" height="300">
-                                            </picture>
+                            <?php foreach ($menuListItems as $item) { ?>
+                                <div
+                                    class="w-full group border-b border-solid border-gray-400 | dark:border-grayDark-300 || js-cursor-trigger-drag">
+                                    <a href="<?php echo BASE_URL . "services/" . strtolower($item["category"]) . '/' . $item["slug"]; ?>"
+                                        class="flex items-center relative w-full transform group py-4 transition-opacity | lg:py-6"
+                                        x-data="{ hover: false }" x-on:mouseenter="hover = true, active = 418463"
+                                        x-on:mouseleave="hover = false, active = false"
+                                        x-bind:class="{'lg:opacity-30' : active && active !== 418463}" x="">
+                                        <div class="relative flex-shrink-0 rotate-001 duration-700 bg-gray-500 translate-z-0 rounded-xl overflow-hidden inline-flex items-center justify-center transition-all transform-gpu h-16 md:h-28 lg:rounded-2xl lg:w-0 3xl:h-40 dark:bg-grayDark-600 w-20 | md:w-36"
+                                            x-bind:class="{'w-20 | md:w-36': hover,'w-20 | md:w-36 | lg:w-0': !hover}">
+                                            <div class="w-full h-full transition-opacity | lg:opacity-0 opacity-100"
+                                                x-bind:class="{'opacity-100': hover,'opacity-100 lg:opacity-0': !hover}">
+                                                <picture>
+                                                    <source type="image/webp"
+                                                        srcset="<?php echo BASE_URL . 'assets/images/services/' . $item['image']; ?>?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 400w"
+                                                        sizes="100vw">
+                                                    <img src="./images/Bag.jpg"
+                                                        srcset="<?php echo BASE_URL . 'assets/images/services/' . $item['image']; ?>q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 400w"
+                                                        sizes="100vw" alt="Bag"
+                                                        class="w-full h-full absolute top-0 left-0 object-cover object-center"
+                                                        loading="lazy" width="400" height="300">
+                                                </picture>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="inline-flex relative transition-transform transform | lg:translate-x-0 translate-x-6 delay-100"
-                                        x-bind:class="{ 'translate-x-6 delay-0': hover, 'translate-x-6 | lg:translate-x-0 delay-100': !hover }">
-                                        <div
-                                            class="text-6vw | lg:text-5vw 4xl:text-4vw font-sans-primary tracking-tight text-white leading-tighter text-balance">
-                                            <?php echo $item["name"]; ?></div>
-                                    </div>
-                                </a>
-                            </div>
-                            <?php }?>
+                                        <div class="inline-flex relative transition-transform transform | lg:translate-x-0 translate-x-6 delay-100"
+                                            x-bind:class="{ 'translate-x-6 delay-0': hover, 'translate-x-6 | lg:translate-x-0 delay-100': !hover }">
+                                            <div
+                                                class="text-6vw | lg:text-5vw 4xl:text-4vw font-sans-primary tracking-tight text-white leading-tighter text-balance">
+                                                <?php echo $item["name"]; ?>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>
@@ -1161,9 +1163,9 @@ foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
     <?php include './elements/footer.php'; ?>
     </script>
     <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        initLocationCarousel(<?php echo json_encode($locations); ?>);
-    });
+        document.addEventListener('DOMContentLoaded', () => {
+            initLocationCarousel(<?php echo json_encode($locations); ?>);
+        });
     </script>
 </body>
 

@@ -11,7 +11,7 @@ $spaceId = 'z0gmr7sfomjq';
 
     <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-WV3N2X" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
-    <div class="fixed bottom-0 right-0 my-6 mx-8 z-50 group hidden opacity-0 pointer-events-none transition | md:block"
+    <div class="fixed bottom-0 right-0 z-50 group opacity-0 pointer-events-none transition my-6 ml-6 mr-8 | sm:my-8 sm:ml-8 sm:mr-12 | lg:my-10 lg:ml-10 lg:mr-16"
         x-data="{
         show: false,
         }" x-on:scroll.window="if (window.scrollY > window.innerHeight / 3) {
@@ -26,8 +26,8 @@ $spaceId = 'z0gmr7sfomjq';
         'opacity-100 pointer-events-auto': show,
         'opacity-0 pointer-events-none': !show,
         }">
-        <a href="<?php echo BASE_URL.'contact';?>"
-            class="w-28 h-28 relative bg-primary-600 rounded-full flex items-center justify-center group">
+        <a href="<?php echo BASE_URL . 'contact'; ?>"
+            class="w-20 h-20 | sm:w-24 sm:h-24 | lg:w-28 lg:h-28 relative bg-primary-600 rounded-full flex items-center justify-center group">
             <div class="text-2xl relative top-0.5">
                 👀</div>
             <div class="absolute top-0 left-0 w-full h-full p-2.5 animate-spin-slow">
@@ -154,18 +154,18 @@ $spaceId = 'z0gmr7sfomjq';
     </div>
 
     <?php
-if (isset($_GET['slug'])) {
-    include 'blog.php';
-} else {
-    include 'blogList.php';
-}
-?>
+    if (isset($_GET['slug'])) {
+        include 'blog.php';
+    } else {
+        include 'blogList.php';
+    }
+    ?>
     <?php include './elements/footer.php'; ?>
     </script>
     <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        initLocationCarousel(<?php echo json_encode($locations); ?>);
-    });
+        document.addEventListener('DOMContentLoaded', () => {
+            initLocationCarousel(<?php echo json_encode($locations); ?>);
+        });
     </script>
 </body>
 

@@ -54,13 +54,13 @@
                 class="w-full flex justify-between border-b border-solid border-gray-100 pb-10 | lg:pb-10 | dark:border-grayDark-300">
                 <div class="px-2 | lg:px-3 | xl:px-4 relative w-11/16 mb-10 | lg:mb-0 lg:w-12/16 | 2xl:w-13/16">
                     <div class="w-full relative">
-                        <h1 class="inline-flex items-center space-x-2 relative mb-3 | lg:absolute lg:top-4 lg:left-0 ">
+                        <!-- <h1 class="inline-flex items-center space-x-2 relative mb-3 | lg:absolute lg:top-4 lg:left-0 ">
                             <div class="bg-gray-600 | dark:bg-grayDark-100 w-1.5 h-1.5 rounded-full"></div>
                             <div class="font-light text-sm | lg:text-base text-gray-600 | dark:text-grayDark-100">
                                 Contact</div>
-                        </h1>
+                        </h1> -->
                         <h2
-                            class="text-11vw | md:text-10vw | lg:text-9vw font-sans-primary tracking-tight text-gray-600  | dark:text-grayDark-100 leading-0.9 text-balance lg:indent-32 | xl:indent-48 ">
+                            class="text-11vw | md:text-10vw | lg:text-9vw font-sans-primary tracking-tight text-gray-600  | dark:text-grayDark-100 leading-0.9 text-balance ">
                             It&#039;s nice to <br />
                             meet ya <a href="#scroll-to-421146"
                                 class="relative top-2 bg-primary-600 rounded-full transform inline-flex w-9 h-9 | md:w-16 md:h-16 | lg:top-3 lg:w-6vw lg:h-6vw | xl:hover:rotate-45 xl:hover:scale-90">
@@ -449,12 +449,12 @@
                                     <div class="flex items-center space-x-1.5">
                                         <?php foreach ($socialLinksLogos as $social): ?>
 
-                                        <a href="<?php echo $social["url"]; ?>" target="_blank" rel="noreferrer"
-                                            class="inline-flex items-center justify-center bg-primary-600 text-gray-600 translate-z-0 rounded-full w-8 h-8 duration-400 | xl:hover:bg-gray-600 xl:hover:text-white | lg:dark:hover:bg-grayDark-400">
-                                            <div class="sr-only">
-                                                Scalify</div>
-                                            <?php echo $social["icon"]('w-3.5 h-3.5 fill-current'); ?>
-                                        </a>
+                                            <a href="<?php echo $social["url"]; ?>" target="_blank" rel="noreferrer"
+                                                class="inline-flex items-center justify-center bg-primary-600 text-gray-600 translate-z-0 rounded-full w-8 h-8 duration-400 | xl:hover:bg-gray-600 xl:hover:text-white | lg:dark:hover:bg-grayDark-400">
+                                                <div class="sr-only">
+                                                    Scalify</div>
+                                                <?php echo $social["icon"]('w-3.5 h-3.5 fill-current'); ?>
+                                            </a>
                                         <?php endforeach; ?>
                                     </div>
                                 </div>
@@ -839,7 +839,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="w-full rounded-2xl bg-gray-50  | lg:rounded-3xl | dark:bg-grayDark-500">
+                            <div class="w-full rounded-2xl bg-gray-50 mb-4  | lg:rounded-3xl | dark:bg-grayDark-500">
                                 <button
                                     class="flex justify-between items-center text-left cursor-pointer w-full p-6 | focus:outline-none"
                                     x-on:click="active != 489203 ? active = 489203 : active = false">
@@ -906,1034 +906,1033 @@
     <!-- <script src="https://madebyshape.co.uk/freeform/plugin.js?v=12f0405efbbc6fa07563112b0f3f4e8e74702bfc"></script> -->
     <script src="https://player.vimeo.com/api/player.js"></script>
     <script>
-    window.SERVD_CSRF_TOKEN_NAME = "CRAFT_CSRF_TOKEN";
+        window.SERVD_CSRF_TOKEN_NAME = "CRAFT_CSRF_TOKEN";
 
-    function injectCSRF() {
-        var inputs = document.getElementsByName(window.SERVD_CSRF_TOKEN_NAME);
-        var len = inputs.length;
-        if (len > 0) {
-            var xhr = new XMLHttpRequest();
-            xhr.onload = function() {
-                if (xhr.status >= 200 && xhr.status <= 299) {
-                    var tokenInfo = JSON.parse(this.responseText);
-                    window.csrfTokenValue = tokenInfo.token;
-                    window.csrfTokenName = tokenInfo.name;
-                    for (var i = 0; i < len; i++) {
-                        inputs[i].setAttribute("value", tokenInfo.token);
+        function injectCSRF() {
+            var inputs = document.getElementsByName(window.SERVD_CSRF_TOKEN_NAME);
+            var len = inputs.length;
+            if (len > 0) {
+                var xhr = new XMLHttpRequest();
+                xhr.onload = function () {
+                    if (xhr.status >= 200 && xhr.status <= 299) {
+                        var tokenInfo = JSON.parse(this.responseText);
+                        window.csrfTokenValue = tokenInfo.token;
+                        window.csrfTokenName = tokenInfo.name;
+                        for (var i = 0; i < len; i++) {
+                            inputs[i].setAttribute("value", tokenInfo.token);
+                        }
+                        window.dispatchEvent(new CustomEvent("servd.csrfloaded", {
+                            detail: {
+                                token: tokenInfo.token
+                            }
+                        }));
+                    } else {
+                        window.dispatchEvent(new CustomEvent("servd.csrffailed"));
                     }
-                    window.dispatchEvent(new CustomEvent("servd.csrfloaded", {
-                        detail: {
-                            token: tokenInfo.token
-                        }
-                    }));
-                } else {
-                    window.dispatchEvent(new CustomEvent("servd.csrffailed"));
-                }
 
-            };
-            xhr.open("GET", "<?php echo BASE_URL . 'api/csrftoken/'; ?>");
-            xhr.send();
+                };
+                xhr.open("GET", "<?php echo BASE_URL . 'api/csrftoken/'; ?>");
+                xhr.send();
+            }
         }
-    }
-    setTimeout(function() {
-        if (!window.SERVD_MANUAL_CSRF_LOAD) {
-            injectCSRF();
-        }
-    }, 50);
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('cursor', () => ({
-            icon: 'arrow-up-right',
-            x: 0,
-            y: 0,
-            endX: (window.innerWidth / 2),
-            endY: (window.innerHeight / 2),
-            cursorVisible: true,
-            cursorEnlarged: false,
-            cursorHovering: false,
-            cursorDragging: false,
-            cursor: document.querySelector('.js-cursor'),
-            dragCursor: document.querySelector('.js-cursor-drag'),
-            init() {
+        setTimeout(function () {
+            if (!window.SERVD_MANUAL_CSRF_LOAD) {
+                injectCSRF();
+            }
+        }, 50);
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('cursor', () => ({
+                icon: 'arrow-up-right',
+                x: 0,
+                y: 0,
+                endX: (window.innerWidth / 2),
+                endY: (window.innerHeight / 2),
+                cursorVisible: true,
+                cursorEnlarged: false,
+                cursorHovering: false,
+                cursorDragging: false,
+                cursor: document.querySelector('.js-cursor'),
+                dragCursor: document.querySelector('.js-cursor-drag'),
+                init() {
 
-                _self = this;
+                    _self = this;
 
-                _self.dotSize = _self.cursor.offsetWidth;
+                    _self.dotSize = _self.cursor.offsetWidth;
 
-                _self.setupEventListeners();
+                    _self.setupEventListeners();
 
-            },
-            setupEventListeners() {
+                },
+                setupEventListeners() {
 
-                _self = this;
+                    _self = this;
 
-                // Drag
+                    // Drag
 
-                document.querySelectorAll('.js-cursor-trigger-drag').forEach((element) => {
+                    document.querySelectorAll('.js-cursor-trigger-drag').forEach((element) => {
 
-                    element.addEventListener('mouseover', function() {
+                        element.addEventListener('mouseover', function () {
 
-                        var icon = element.getAttribute('data-icon');
+                            var icon = element.getAttribute('data-icon');
 
-                        if (icon) {
-                            _self.icon = icon;
-                        } else {
-                            _self.icon = 'arrow-up-right';
-                        }
+                            if (icon) {
+                                _self.icon = icon;
+                            } else {
+                                _self.icon = 'arrow-up-right';
+                            }
 
-                        _self.cursorDragging = true;
-                        _self.cursorEnlarged = true;
+                            _self.cursorDragging = true;
+                            _self.cursorEnlarged = true;
 
-                        _self.toggleCursorDrag();
+                            _self.toggleCursorDrag();
+
+                        });
+
+                        element.addEventListener('mouseout', function () {
+
+                            _self.cursorDragging = false;
+                            _self.cursorEnlarged = false;
+
+                            _self.toggleCursorDrag();
+
+                        });
 
                     });
 
-                    element.addEventListener('mouseout', function() {
+                    // Position
 
-                        _self.cursorDragging = false;
-                        _self.cursorEnlarged = false;
+                    document.addEventListener('pointermove', function (event) {
 
-                        _self.toggleCursorDrag();
+                        _self.endX = event.clientX;
+                        _self.endY = event.clientY;
+
+                        _self.cursor.style.top = _self.endY + 'px';
+                        _self.cursor.style.left = _self.endX + 'px';
 
                     });
 
-                });
+                },
+                toggleCursorDrag() {
 
-                // Position
+                    _self = this;
 
-                document.addEventListener('pointermove', function(event) {
+                    if (_self.cursorDragging) {
 
-                    _self.endX = event.clientX;
-                    _self.endY = event.clientY;
+                        _self.dragCursor.classList.remove('scale-0');
+                        // _self.cursor.classList.remove('opacity-0');
+                        document.body.classList.add('no-cursor');
 
-                    _self.cursor.style.top = _self.endY + 'px';
-                    _self.cursor.style.left = _self.endX + 'px';
+                    } else {
 
-                });
+                        _self.dragCursor.classList.add('scale-0');
+                        // _self.cursor.classList.add('opacity-0');
+                        document.body.classList.remove('no-cursor');
 
-            },
-            toggleCursorDrag() {
+                    }
 
-                _self = this;
+                },
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('modal423709', () => ({
+                visible: false,
+                setupModal(id) {
 
-                if (_self.cursorDragging) {
+                    // Prevent keys from interferring with the video
 
-                    _self.dragCursor.classList.remove('scale-0');
-                    // _self.cursor.classList.remove('opacity-0');
-                    document.body.classList.add('no-cursor');
+                    navigator.mediaSession.setActionHandler('play', function () { });
+                    navigator.mediaSession.setActionHandler('pause', function () { });
+                    navigator.mediaSession.setActionHandler('seekbackward', function () { });
+                    navigator.mediaSession.setActionHandler('seekforward', function () { });
+                    navigator.mediaSession.setActionHandler('previoustrack', function () { });
+                    navigator.mediaSession.setActionHandler('nexttrack', function () { });
 
-                } else {
+                    // Get video elements
 
-                    _self.dragCursor.classList.add('scale-0');
-                    // _self.cursor.classList.add('opacity-0');
-                    document.body.classList.remove('no-cursor');
+                    const video = document.querySelector(`.js-modal-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
 
-                }
+                    const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
+                    const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
 
-            },
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('modal423709', () => ({
-            visible: false,
-            setupModal(id) {
+                    const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
+                    const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
 
-                // Prevent keys from interferring with the video
+                    const videoVolumeOnIcon = document.querySelector(
+                        `.js-modal-video-volume-on-icon-${id}`);
+                    const videoVolumeOffIcon = document.querySelector(
+                        `.js-modal-video-volume-off-icon-${id}`);
 
-                navigator.mediaSession.setActionHandler('play', function() {});
-                navigator.mediaSession.setActionHandler('pause', function() {});
-                navigator.mediaSession.setActionHandler('seekbackward', function() {});
-                navigator.mediaSession.setActionHandler('seekforward', function() {});
-                navigator.mediaSession.setActionHandler('previoustrack', function() {});
-                navigator.mediaSession.setActionHandler('nexttrack', function() {});
+                    // Video controls
 
-                // Get video elements
+                    if (video) {
 
-                const video = document.querySelector(`.js-modal-video-${id}`);
-                const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
+                        if (video.tagName == 'IFRAME') {
 
-                const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
-                const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
+                            const player = new Vimeo.Player(video);
 
-                const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
-                const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
+                            // Video controls
 
-                const videoVolumeOnIcon = document.querySelector(
-                    `.js-modal-video-volume-on-icon-${id}`);
-                const videoVolumeOffIcon = document.querySelector(
-                    `.js-modal-video-volume-off-icon-${id}`);
+                            videoSound.addEventListener('click', (event) => {
 
-                // Video controls
+                                player.getVolume().then(function (volume) {
 
-                if (video) {
-
-                    if (video.tagName == 'IFRAME') {
-
-                        const player = new Vimeo.Player(video);
-
-                        // Video controls
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            player.getVolume().then(function(volume) {
-
-                                if (videoVolumeOnIcon.classList.contains(
+                                    if (videoVolumeOnIcon.classList.contains(
                                         'hidden')) {
 
-                                    player.setVolume(1);
+                                        player.setVolume(1);
+                                        videoVolumeOnIcon.classList.remove('hidden');
+                                        videoVolumeOffIcon.classList.add('hidden');
+
+                                    } else {
+
+                                        player.setVolume(0);
+                                        videoVolumeOnIcon.classList.add('hidden');
+                                        videoVolumeOffIcon.classList.remove('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                            videoPlayPause.addEventListener('click', (event) => {
+
+                                player.getPaused().then(function (paused) {
+
+                                    if (paused) {
+
+                                        player.play();
+                                        videoPlayIcon.classList.add('hidden');
+                                        videoPauseIcon.classList.remove('hidden');
+
+                                    } else {
+
+                                        player.pause();
+                                        videoPlayIcon.classList.remove('hidden');
+                                        videoPauseIcon.classList.add('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                        } else {
+
+                            videoSound.addEventListener('click', (event) => {
+
+                                if (videoVolumeOnIcon.classList.contains('hidden')) {
+
+                                    video.muted = false;
                                     videoVolumeOnIcon.classList.remove('hidden');
                                     videoVolumeOffIcon.classList.add('hidden');
 
                                 } else {
 
-                                    player.setVolume(0);
+                                    video.muted = true;
                                     videoVolumeOnIcon.classList.add('hidden');
                                     videoVolumeOffIcon.classList.remove('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
 
-                            event.preventDefault();
+                            videoPlayPause.addEventListener('click', (event) => {
 
-                        });
+                                if (video.paused) {
 
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            player.getPaused().then(function(paused) {
-
-                                if (paused) {
-
-                                    player.play();
+                                    video.play();
                                     videoPlayIcon.classList.add('hidden');
                                     videoPauseIcon.classList.remove('hidden');
 
                                 } else {
 
-                                    player.pause();
+                                    video.pause();
                                     videoPlayIcon.classList.remove('hidden');
                                     videoPauseIcon.classList.add('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
-
-                            event.preventDefault();
-
-                        });
-
-                    } else {
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            if (videoVolumeOnIcon.classList.contains('hidden')) {
-
-                                video.muted = false;
-                                videoVolumeOnIcon.classList.remove('hidden');
-                                videoVolumeOffIcon.classList.add('hidden');
-
-                            } else {
-
-                                video.muted = true;
-                                videoVolumeOnIcon.classList.add('hidden');
-                                videoVolumeOffIcon.classList.remove('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            if (video.paused) {
-
-                                video.play();
-                                videoPlayIcon.classList.add('hidden');
-                                videoPauseIcon.classList.remove('hidden');
-
-                            } else {
-
-                                video.pause();
-                                videoPlayIcon.classList.remove('hidden');
-                                videoPauseIcon.classList.add('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                    }
-
-                }
-
-                this.$watch('visible', function(value) {
-
-                    if (value != false) {
-
-                        document.body.classList.add('overflow-hidden');
-
-                        // Video (Vimeo)
-
-                        if (video) {
-
-                            if (video.tagName == 'IFRAME') {
-
-                                const player = new Vimeo.Player(video);
-
-                                // Initialise video
-
-                                player.setCurrentTime(0);
-                                player.play();
-                                player.setVolume(1);
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        player.getCurrentTime().then(function(
-                                            seconds) {
-
-                                            player.getDuration().then(
-                                                function(duration) {
-
-                                                    videoProgress.style
-                                                        .width = (
-                                                            seconds /
-                                                            duration) *
-                                                        100 + '%';
-
-                                                });
-
-                                        });
-
-                                    }
-
-                                }, 100);
-
-                            } else {
-
-                                // Initialise video
-
-                                video.currentTime = 0;
-                                video.play();
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        videoProgress.style.width = (video
-                                                .currentTime / video.duration) *
-                                            100 + '%';
-
-                                    }
-
-                                }, 100);
-
-                            }
 
                         }
 
-
-                    } else {
-
-                        document.body.classList.remove('overflow-hidden');
                     }
 
-                });
+                    this.$watch('visible', function (value) {
 
-            },
-            closeModal(id) {
+                        if (value != false) {
 
-                this.visible = false;
+                            document.body.classList.add('overflow-hidden');
 
-                const video = document.querySelector('.js-modal-video-' + id);
-                const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+                            // Video (Vimeo)
 
-                if (video) {
+                            if (video) {
 
-                    if (video.tagName == 'IFRAME') {
+                                if (video.tagName == 'IFRAME') {
 
-                        const player = new Vimeo.Player(video);
+                                    const player = new Vimeo.Player(video);
 
-                        player.pause();
+                                    // Initialise video
+
+                                    player.setCurrentTime(0);
+                                    player.play();
+                                    player.setVolume(1);
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            player.getCurrentTime().then(function (
+                                                seconds) {
+
+                                                player.getDuration().then(
+                                                    function (duration) {
+
+                                                        videoProgress.style
+                                                            .width = (
+                                                                seconds /
+                                                                duration) *
+                                                            100 + '%';
+
+                                                    });
+
+                                            });
+
+                                        }
+
+                                    }, 100);
+
+                                } else {
+
+                                    // Initialise video
+
+                                    video.currentTime = 0;
+                                    video.play();
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            videoProgress.style.width = (video
+                                                .currentTime / video.duration) *
+                                                100 + '%';
+
+                                        }
+
+                                    }, 100);
+
+                                }
+
+                            }
 
 
-                    } else {
+                        } else {
 
-                        video.pause();
-                        videoProgress.style.width = '0%';
+                            document.body.classList.remove('overflow-hidden');
+                        }
 
-                    }
-                }
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('header', () => ({
-            headerSmall: false,
-            menu: false,
-            headerDirection: 'down',
-            headerPosition: 0,
-            updatedHeaderPosition: 0,
-            hideHeader: false,
-            darkMode: localStorage.darkMode === 'true' ? true : false,
-            updateHeader() {
-
-                const header = document.querySelector('.js-header');
-
-                if (window.scrollY > 10) {
-
-                    this.headerSmall = true;
-
-                    this.headerPosition = window.scrollY;
-
-                    if (this.headerPosition > this.updatedHeaderPosition) {
-
-                        this.headerDirection = 'down';
-
-                    } else {
-
-                        this.headerDirection = 'up';
-
-                    }
-
-                    this.updatedHeaderPosition = this.headerPosition;
-
-                } else {
-
-                    this.headerSmall = false;
-
-                }
-
-                let headerWidth = '60rem';
-                let headerWidthWide = '99vw';
-
-                ScrollTrigger.matchMedia({
-                    '(min-width: 1024px)': () => {
-
-                        headerWidth = '60rem';
-                        headerWidthWide = '99vw';
-
-                    },
-                    '(max-width: 1023px)': () => {
-
-                        headerWidth = '16rem';
-                        headerWidthWide = '99vw';
-
-                    }
-                });
-
-                if (window.scrollY > 10) {
-
-                    gsap.to(header, {
-                        duration: 0.6,
-                        width: headerWidth,
-                        ease: 'power4.out',
                     });
 
-                    header.classList.add('header-background');
+                },
+                closeModal(id) {
+
+                    this.visible = false;
+
+                    const video = document.querySelector('.js-modal-video-' + id);
+                    const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+
+                    if (video) {
+
+                        if (video.tagName == 'IFRAME') {
+
+                            const player = new Vimeo.Player(video);
+
+                            player.pause();
 
 
-                } else {
+                        } else {
 
-                    gsap.to(header, {
-                        duration: 0.6,
-                        width: headerWidthWide,
-                        ease: 'power4.out',
-                    });
+                            video.pause();
+                            videoProgress.style.width = '0%';
 
-                    header.classList.remove('header-background');
+                        }
+                    }
 
                 }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('header', () => ({
+                headerSmall: false,
+                menu: false,
+                headerDirection: 'down',
+                headerPosition: 0,
+                updatedHeaderPosition: 0,
+                hideHeader: false,
+                darkMode: localStorage.darkMode === 'true' ? true : false,
+                updateHeader() {
 
-            },
-            mobileMenu() {
+                    const header = document.querySelector('.js-header');
 
-                const header = document.querySelector('.js-header');
-                const mobileMenu = document.querySelector('.js-mobile-menu');
+                    if (window.scrollY > 10) {
 
-                let headerWidth = '60rem';
-                let headerWidthWide = '94vw';
+                        this.headerSmall = true;
 
-                ScrollTrigger.matchMedia({
-                    '(min-width: 1024px)': () => {
+                        this.headerPosition = window.scrollY;
 
-                        headerWidth = '60rem';
-                        headerWidthWide = '94vw';
+                        if (this.headerPosition > this.updatedHeaderPosition) {
 
-                    },
-                    '(max-width: 1023px)': () => {
+                            this.headerDirection = 'down';
 
-                        headerWidth = '16rem';
-                        headerWidthWide = '94vw';
+                        } else {
+
+                            this.headerDirection = 'up';
+
+                        }
+
+                        this.updatedHeaderPosition = this.headerPosition;
+
+                    } else {
+
+                        this.headerSmall = false;
 
                     }
-                });
 
-                this.$watch('menu', value => {
+                    let headerWidth = '60rem';
+                    let headerWidthWide = '99vw';
 
-                    if (value == 'mobileMenu') {
+                    ScrollTrigger.matchMedia({
+                        '(min-width: 1024px)': () => {
 
-                        document.body.classList.add('overflow-hidden');
+                            headerWidth = '60rem';
+                            headerWidthWide = '99vw';
+
+                        },
+                        '(max-width: 1023px)': () => {
+
+                            headerWidth = '16rem';
+                            headerWidthWide = '99vw';
+
+                        }
+                    });
+
+                    if (window.scrollY > 10) {
 
                         gsap.to(header, {
-                            duration: 0.4,
+                            duration: 0.6,
+                            width: headerWidth,
+                            ease: 'power4.out',
+                        });
+
+                        header.classList.add('header-background');
+
+
+                    } else {
+
+                        gsap.to(header, {
+                            duration: 0.6,
                             width: headerWidthWide,
                             ease: 'power4.out',
                         });
 
-                        gsap.to(mobileMenu, {
-                            duration: 0.4,
-                            delay: window.scrollY > 10 ? 0.2 : 0,
-                            height: '27.5rem',
-                            ease: 'power4.out',
-                        });
+                        header.classList.remove('header-background');
 
-                        gsap.to(mobileMenu, {
-                            duration: 1,
-                            delay: window.scrollY > 10 ? 0.3 : 0.1,
-                            opacity: 1,
-                            ease: 'power4.out',
-                        });
+                    }
+
+                },
+                mobileMenu() {
+
+                    const header = document.querySelector('.js-header');
+                    const mobileMenu = document.querySelector('.js-mobile-menu');
+
+                    let headerWidth = '60rem';
+                    let headerWidthWide = '94vw';
+
+                    ScrollTrigger.matchMedia({
+                        '(min-width: 1024px)': () => {
+
+                            headerWidth = '60rem';
+                            headerWidthWide = '94vw';
+
+                        },
+                        '(max-width: 1023px)': () => {
+
+                            headerWidth = '16rem';
+                            headerWidthWide = '94vw';
+
+                        }
+                    });
+
+                    this.$watch('menu', value => {
+
+                        if (value == 'mobileMenu') {
+
+                            document.body.classList.add('overflow-hidden');
+
+                            gsap.to(header, {
+                                duration: 0.4,
+                                width: headerWidthWide,
+                                ease: 'power4.out',
+                            });
+
+                            gsap.to(mobileMenu, {
+                                duration: 0.4,
+                                delay: window.scrollY > 10 ? 0.2 : 0,
+                                height: '27.5rem',
+                                ease: 'power4.out',
+                            });
+
+                            gsap.to(mobileMenu, {
+                                duration: 1,
+                                delay: window.scrollY > 10 ? 0.3 : 0.1,
+                                opacity: 1,
+                                ease: 'power4.out',
+                            });
 
 
-                        header.classList.add('header-background');
+                            header.classList.add('header-background');
 
-                    } else {
+                        } else {
 
-                        document.body.classList.remove('overflow-hidden');
+                            document.body.classList.remove('overflow-hidden');
 
-                        setTimeout(() => {
+                            setTimeout(() => {
+
+                                if (window.scrollY > 10) {
+
+                                    header.classList.add('header-background');
+
+                                } else {
+
+                                    header.classList.remove('header-background');
+
+                                }
+
+                            }, 400);
+
+                            gsap.to(mobileMenu, {
+                                duration: 0.6,
+                                opacity: 0,
+                                ease: 'power4.out',
+                            });
+
+                            gsap.to(mobileMenu, {
+                                duration: 0.4,
+                                height: '0rem',
+                                delay: 0.2,
+                                ease: 'power4.out',
+                            });
 
                             if (window.scrollY > 10) {
 
-                                header.classList.add('header-background');
+                                gsap.to(header, {
+                                    duration: 0.4,
+                                    delay: 0.4,
+                                    width: headerWidth,
+                                    ease: 'power4.out',
+                                });
 
                             } else {
 
-                                header.classList.remove('header-background');
+                                gsap.to(header, {
+                                    duration: 0.4,
+                                    delay: 0.4,
+                                    width: '99vw',
+                                    ease: 'power4.out',
+                                });
 
                             }
 
-                        }, 400);
+                        }
 
-                        gsap.to(mobileMenu, {
-                            duration: 0.6,
-                            opacity: 0,
-                            ease: 'power4.out',
-                        });
+                    });
 
-                        gsap.to(mobileMenu, {
-                            duration: 0.4,
-                            height: '0rem',
-                            delay: 0.2,
-                            ease: 'power4.out',
-                        });
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('videoFile', () => ({
+                playing: true,
+                muted: true,
+                hovering: false,
+                paused: false,
+                initVideoFile(id) {
 
-                        if (window.scrollY > 10) {
+                    // Get elements
 
-                            gsap.to(header, {
-                                duration: 0.4,
-                                delay: 0.4,
-                                width: headerWidth,
-                                ease: 'power4.out',
-                            });
+                    const video = document.querySelector(`.js-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-video-progress-${id}`);
+                    const videoTimer = document.querySelector(`.js-video-timer-${id}`);
 
-                        } else {
 
-                            gsap.to(header, {
-                                duration: 0.4,
-                                delay: 0.4,
-                                width: '99vw',
-                                ease: 'power4.out',
-                            });
+                    // Set video progress + timer
+
+                    setInterval(() => {
+
+                        if (videoProgress) {
+
+                            videoProgress.style.width = (video.currentTime / video.duration) *
+                                100 + '%';
 
                         }
 
-                    }
+                        if (videoTimer) {
 
-                });
+                            const minutes = Math.floor(video.currentTime / 60);
+                            const seconds = Math.floor(video.currentTime - minutes * 60);
+                            const minuteValue = minutes >= 10 ? minutes : '0' + minutes;
+                            const secondValue = seconds >= 10 ? seconds : '0' + seconds;
 
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('videoFile', () => ({
-            playing: true,
-            muted: true,
-            hovering: false,
-            paused: false,
-            initVideoFile(id) {
+                            videoTimer.innerHTML = minuteValue + ':' + secondValue;
 
-                // Get elements
+                        }
 
-                const video = document.querySelector(`.js-video-${id}`);
-                const videoProgress = document.querySelector(`.js-video-progress-${id}`);
-                const videoTimer = document.querySelector(`.js-video-timer-${id}`);
+                    }, 10);
 
+                    // Check to see if video is playing or muted
 
-                // Set video progress + timer
+                    setInterval(() => {
 
-                setInterval(() => {
+                        if (video.paused) {
 
-                    if (videoProgress) {
+                            if (video.muted) {
+                                this.playing = false;
+                                this.paused = false;
+                            } else {
+                                this.playing = false;
+                                this.paused = true;
+                            }
 
-                        videoProgress.style.width = (video.currentTime / video.duration) *
-                            100 + '%';
-
-                    }
-
-                    if (videoTimer) {
-
-                        const minutes = Math.floor(video.currentTime / 60);
-                        const seconds = Math.floor(video.currentTime - minutes * 60);
-                        const minuteValue = minutes >= 10 ? minutes : '0' + minutes;
-                        const secondValue = seconds >= 10 ? seconds : '0' + seconds;
-
-                        videoTimer.innerHTML = minuteValue + ':' + secondValue;
-
-                    }
-
-                }, 10);
-
-                // Check to see if video is playing or muted
-
-                setInterval(() => {
-
-                    if (video.paused) {
+                        } else {
+                            if (!this.hovering) {
+                                this.playing = true;
+                            }
+                        }
 
                         if (video.muted) {
-                            this.playing = false;
-                            this.paused = false;
+                            this.muted = true;
                         } else {
-                            this.playing = false;
-                            this.paused = true;
+                            this.muted = false;
                         }
 
-                    } else {
-                        if (!this.hovering) {
-                            this.playing = true;
-                        }
-                    }
-
-                    if (video.muted) {
-                        this.muted = true;
-                    } else {
-                        this.muted = false;
-                    }
-
-                }, 100);
+                    }, 100);
 
 
 
-                video.addEventListener('ended', () => {
+                    video.addEventListener('ended', () => {
 
-                    video.currentTime = 0;
-                    video.muted = true;
-                    videoProgress.style.width = 0;
-                    video.play()
-
-                });
-
-
-
-            },
-            toggleSound(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-
-                if (this.muted) {
-
-                    videos.forEach(video => {
-                        video.muted = true;
-                    });
-
-                    video.play();
-
-                    video.muted = false;
-                    this.muted = false;
-
-                    this.$dispatch('component-cursor', {
-                        icon: 'volume-on'
-                    });
-
-                } else {
-
-                    video.muted = true;
-                    this.muted = true;
-
-                    this.$dispatch('component-cursor', {
-                        icon: 'volume-off'
-                    });
-
-                }
-
-                video.currentTime = 0;
-
-            },
-            togglePreview(id, status) {
-
-                this.hovering = status;
-
-                const video = document.querySelector('.js-video-' + id);
-
-                if (this.hovering && this.muted) {
-
-                    video.currentTime = 0;
-                    video.play();
-
-                }
-
-                if (!this.hovering && this.muted) {
-
-                    video.pause();
-                    video.currentTime = 0;
-
-                }
-
-
-            },
-            togglePause(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-
-                if (this.paused) {
-
-                    videos.forEach(video => {
-                        video.pause();
-                    });
-
-                    video.play();
-                    this.paused = false;
-                    this.playing = true;
-
-                } else {
-
-                    video.pause();
-                    this.paused = true;
-                    this.playing = false;
-
-                }
-
-            },
-            toggleVideo(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-                const videosWithVolumeControls = document.querySelectorAll(
-                    '.js-video-with-volume-controls');
-                const videosPlaying = document.querySelectorAll('.js-video-playing');
-
-                videosPlaying.forEach(video => {
-                    if (!video.muted && !video.classList.contains('js-video-with-sound')) {
-                        video.muted = true;
-                    } else {
-                        video.pause();
-                        video.muted = true;
                         video.currentTime = 0;
-                    }
-                });
+                        video.muted = true;
+                        videoProgress.style.width = 0;
+                        video.play()
 
-                if (this.playing) {
-
-                    video.pause();
-                    video.muted = true;
-                    this.playing = false;
-                    this.hovering = false;
-
-                } else {
-
-                    videosWithVolumeControls.forEach(video => {
-                        video.pause();
                     });
 
+
+
+                },
+                toggleSound(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+
+                    if (this.muted) {
+
+                        videos.forEach(video => {
+                            video.muted = true;
+                        });
+
+                        video.play();
+
+                        video.muted = false;
+                        this.muted = false;
+
+                        this.$dispatch('component-cursor', {
+                            icon: 'volume-on'
+                        });
+
+                    } else {
+
+                        video.muted = true;
+                        this.muted = true;
+
+                        this.$dispatch('component-cursor', {
+                            icon: 'volume-off'
+                        });
+
+                    }
+
                     video.currentTime = 0;
-                    video.muted = false;
-                    video.play();
-                    this.playing = true;
-                    this.hovering = false;
+
+                },
+                togglePreview(id, status) {
+
+                    this.hovering = status;
+
+                    const video = document.querySelector('.js-video-' + id);
+
+                    if (this.hovering && this.muted) {
+
+                        video.currentTime = 0;
+                        video.play();
+
+                    }
+
+                    if (!this.hovering && this.muted) {
+
+                        video.pause();
+                        video.currentTime = 0;
+
+                    }
+
+
+                },
+                togglePause(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+
+                    if (this.paused) {
+
+                        videos.forEach(video => {
+                            video.pause();
+                        });
+
+                        video.play();
+                        this.paused = false;
+                        this.playing = true;
+
+                    } else {
+
+                        video.pause();
+                        this.paused = true;
+                        this.playing = false;
+
+                    }
+
+                },
+                toggleVideo(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+                    const videosWithVolumeControls = document.querySelectorAll(
+                        '.js-video-with-volume-controls');
+                    const videosPlaying = document.querySelectorAll('.js-video-playing');
+
+                    videosPlaying.forEach(video => {
+                        if (!video.muted && !video.classList.contains('js-video-with-sound')) {
+                            video.muted = true;
+                        } else {
+                            video.pause();
+                            video.muted = true;
+                            video.currentTime = 0;
+                        }
+                    });
+
+                    if (this.playing) {
+
+                        video.pause();
+                        video.muted = true;
+                        this.playing = false;
+                        this.hovering = false;
+
+                    } else {
+
+                        videosWithVolumeControls.forEach(video => {
+                            video.pause();
+                        });
+
+                        video.currentTime = 0;
+                        video.muted = false;
+                        video.play();
+                        this.playing = true;
+                        this.hovering = false;
+
+                    }
 
                 }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('form', () => ({
+                dynamicForm(handle, id) {
 
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('form', () => ({
-            dynamicForm(handle, id) {
+                    const form = document.getElementById(id);
+                    form.addEventListener('submit', hSubmit);
+                    // Remove the onsubmit attribute to avoid conflicts
+                    form.removeAttribute('onsubmit');
+                    // fetch(
+                    //         '<?php echo BASE_URL . "api/contactForm" ?>?form=' + handle
+                    //     )
+                    //     .then(
+                    //         response => {
+                    //             console.log(response);
+                    //             if (!response.ok) {
+                    //                 throw response
+                    //             }
+                    //             return response.json()
+                    //         }
+                    //     )
+                    //     .then(
+                    //         data => {
 
-                const form = document.getElementById(id);
-                form.addEventListener('submit', hSubmit);
-                // Remove the onsubmit attribute to avoid conflicts
-                form.removeAttribute('onsubmit');
-                // fetch(
-                //         '<?php echo BASE_URL . "api/contactForm" ?>?form=' + handle
-                //     )
-                //     .then(
-                //         response => {
-                //             console.log(response);
-                //             if (!response.ok) {
-                //                 throw response
-                //             }
-                //             return response.json()
-                //         }
-                //     )
-                //     .then(
-                //         data => {
+                    //             form.querySelector('input[name=' + data.csrf.name + ']').value = data
+                    //                 .csrf.value;
 
-                //             form.querySelector('input[name=' + data.csrf.name + ']').value = data
-                //                 .csrf.value;
+                    //             form.querySelector('input[name=formHash]').value = data.hash;
 
-                //             form.querySelector('input[name=formHash]').value = data.hash;
+                    //             form.querySelector('input[name=freeform_payload]').value = data.payload;
 
-                //             form.querySelector('input[name=freeform_payload]').value = data.payload;
+                    //             honeypot = data.honeypot;
+                    //             honeypotInput = form.querySelector(
+                    //                 'input[name^="freeform_form_handle"]');
+                    //             honeypotInput.setAttribute('id', honeypot.name);
+                    //             honeypotInput.setAttribute('name', honeypot.name);
+                    //             honeypotInput.value = honeypot.hash;
 
-                //             honeypot = data.honeypot;
-                //             honeypotInput = form.querySelector(
-                //                 'input[name^="freeform_form_handle"]');
-                //             honeypotInput.setAttribute('id', honeypot.name);
-                //             honeypotInput.setAttribute('name', honeypot.name);
-                //             honeypotInput.value = honeypot.hash;
+                    //         }
+                    //     );
 
-                //         }
-                //     );
-
-            }
-        }))
-    });
-
-    // Replace the existing hSubmit function with this:
-    function hSubmit(event) {
-        event.preventDefault();
-
-        const form = event.target;
-        const formData = new FormData(form);
-
-        // Get the form action URL or use current page
-        const actionUrl = <?php echo json_encode(BASE_URL . "elements/api/contactForm"); ?>;
-        console.log(actionUrl)
-        // Show loading state (optional)
-        const submitButton = form.querySelector('button[type="submit"]');
-        const originalText = submitButton.innerHTML;
-        submitButton.innerHTML = 'Sending...';
-        submitButton.disabled = true;
-        console.log(formData)
-        // Submit the form via fetch
-        fetch(actionUrl, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest'
                 }
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(data => {
-                // Handle success
-                if (data.success) {
-                    // Show success message
-                    alert(form.getAttribute('data-success-message') || 'Form submitted successfully!');
-                    form.reset(); // Reset form fields
-                } else {
-                    // Handle form errors
-                    throw new Error(data.message || 'Form submission failed');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                // Show error message
-                alert(form.getAttribute('data-error-message') ||
-                    'Sorry, there was an error submitting the form. Please try again.');
-            })
-            .finally(() => {
-                // Restore button state
-                submitButton.innerHTML = originalText;
-                submitButton.disabled = false;
-            });
-    }
-
-    // Alternative: Update the form's onsubmit attribute
-    // Change from: onsubmit="(e)=>hSubmit(e)"
-    // To: onsubmit="hSubmit(event)"
-
-    // Or better yet, use addEventListener instead:
-    // document.addEventListener('DOMContentLoaded', function() {
-    //     const contactForm = document.getElementById('form-421077');
-    //     if (contactForm) {
-    //         contactForm.addEventListener('submit', hSubmit);
-    //         // Remove the onsubmit attribute to avoid conflicts
-    //         contactForm.removeAttribute('onsubmit');
-    //     }
-    // });
-
-    // Enhanced version with better error handling and UI feedback:
-    function enhancedSubmit(event) {
-        event.preventDefault();
-
-        const form = event.target;
-        const formData = new FormData(form);
-
-        // Validate required fields
-        const requiredFields = form.querySelectorAll('[required]');
-        let isValid = true;
-
-        requiredFields.forEach(field => {
-            if (!field.value.trim()) {
-                field.style.borderColor = 'red';
-                isValid = false;
-            } else {
-                field.style.borderColor = '';
-            }
+            }))
         });
 
-        if (!isValid) {
-            alert('Please fill in all required fields.');
-            return;
-        }
+        // Replace the existing hSubmit function with this:
+        function hSubmit(event) {
+            event.preventDefault();
 
-        const submitButton = form.querySelector('button[type="submit"]');
-        const buttonText = submitButton.querySelector('div div');
-        const originalText = buttonText.textContent;
+            const form = event.target;
+            const formData = new FormData(form);
 
-        // Show loading state
-        buttonText.textContent = 'Sending...';
-        submitButton.disabled = true;
-
-        // Submit the form
-        fetch(form.action || '/contact', {
+            // Get the form action URL or use current page
+            const actionUrl = <?php echo json_encode(BASE_URL . "elements/api/contactForm"); ?>;
+            console.log(actionUrl)
+            // Show loading state (optional)
+            const submitButton = form.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = 'Sending...';
+            submitButton.disabled = true;
+            console.log(formData)
+            // Submit the form via fetch
+            fetch(actionUrl, {
                 method: 'POST',
                 body: formData,
                 headers: {
                     'X-Requested-With': 'XMLHttpRequest'
                 }
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Handle success
+                    if (data.success) {
+                        // Show success message
+                        alert(form.getAttribute('data-success-message') || 'Form submitted successfully!');
+                        form.reset(); // Reset form fields
+                    } else {
+                        // Handle form errors
+                        throw new Error(data.message || 'Form submission failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Show error message
+                    alert(form.getAttribute('data-error-message') ||
+                        'Sorry, there was an error submitting the form. Please try again.');
+                })
+                .finally(() => {
+                    // Restore button state
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                });
+        }
+
+        // Alternative: Update the form's onsubmit attribute
+        // Change from: onsubmit="(e)=>hSubmit(e)"
+        // To: onsubmit="hSubmit(event)"
+
+        // Or better yet, use addEventListener instead:
+        // document.addEventListener('DOMContentLoaded', function() {
+        //     const contactForm = document.getElementById('form-421077');
+        //     if (contactForm) {
+        //         contactForm.addEventListener('submit', hSubmit);
+        //         // Remove the onsubmit attribute to avoid conflicts
+        //         contactForm.removeAttribute('onsubmit');
+        //     }
+        // });
+
+        // Enhanced version with better error handling and UI feedback:
+        function enhancedSubmit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            // Validate required fields
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = 'red';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '';
                 }
-                return response.json();
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            const submitButton = form.querySelector('button[type="submit"]');
+            const buttonText = submitButton.querySelector('div div');
+            const originalText = buttonText.textContent;
+
+            // Show loading state
+            buttonText.textContent = 'Sending...';
+            submitButton.disabled = true;
+
+            // Submit the form
+            fetch(form.action || '/contact', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
             })
-            .then(data => {
-                if (data.success) {
-                    // Success feedback
-                    buttonText.textContent = 'Sent!';
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        // Success feedback
+                        buttonText.textContent = 'Sent!';
+                        setTimeout(() => {
+                            buttonText.textContent = originalText;
+                            form.reset();
+                        }, 2000);
+
+                        // Optional: Show success message in a better way
+                        showNotification('Message sent successfully!', 'success');
+                    } else {
+                        throw new Error(data.message || 'Submission failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Submission error:', error);
+                    buttonText.textContent = 'Error - Try Again';
+                    showNotification('Failed to send message. Please try again.', 'error');
+
                     setTimeout(() => {
                         buttonText.textContent = originalText;
-                        form.reset();
-                    }, 2000);
+                    }, 3000);
+                })
+                .finally(() => {
+                    submitButton.disabled = false;
+                });
+        }
 
-                    // Optional: Show success message in a better way
-                    showNotification('Message sent successfully!', 'success');
-                } else {
-                    throw new Error(data.message || 'Submission failed');
+        // Simple notification function
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg z-50 ${type === 'success'
+                    ? 'bg-green-500 text-white'
+                    : 'bg-red-500 text-white'
+                }`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('app', () => ({
+                viewportHeight: null,
+                gaEvents() {
+
+                    document.querySelectorAll('a[href^="mailto"]')
+                        .forEach(element => {
+
+                            element.addEventListener('click', (event) => {
+                                window.dataLayer = window.dataLayer || [];
+                                window.dataLayer.push({
+                                    'event': 'email_lead'
+                                });
+                            })
+
+                        });
+
+                    document.querySelectorAll('a[href^="tel:"]')
+                        .forEach(element => {
+
+                            element.addEventListener('click', (event) => {
+                                window.dataLayer = window.dataLayer || [];
+                                window.dataLayer.push({
+                                    'event': 'phone_lead'
+                                });
+                            })
+
+                        });
+
+                    document.querySelectorAll('.js-social-link')
+                        .forEach(element => {
+
+                            element.addEventListener('click', (event) => {
+                                window.dataLayer = window.dataLayer || [];
+                                window.dataLayer.push({
+                                    'event': 'social_links'
+                                });
+                            })
+
+                        });
+
+
+
+
+
+
+                },
+                baseInit() {
+
+                    viewportHeight = window.innerHeight * 0.01;
+                    document.documentElement.style.setProperty('--vh', `${viewportHeight}px`);
+
+                    const darkMode = Cookies.get('darkMode');
+
+                    if (darkMode == 'true') {
+                        document.querySelector('html').classList.add('dark');
+                    }
+
+
                 }
-            })
-            .catch(error => {
-                console.error('Submission error:', error);
-                buttonText.textContent = 'Error - Try Again';
-                showNotification('Failed to send message. Please try again.', 'error');
-
-                setTimeout(() => {
-                    buttonText.textContent = originalText;
-                }, 3000);
-            })
-            .finally(() => {
-                submitButton.disabled = false;
-            });
-    }
-
-    // Simple notification function
-    function showNotification(message, type) {
-        // Create notification element
-        const notification = document.createElement('div');
-        notification.className = `fixed top-4 right-4 p-4 rounded-lg z-50 ${
-        type === 'success'
-            ? 'bg-green-500 text-white'
-            : 'bg-red-500 text-white'
-    }`;
-        notification.textContent = message;
-
-        document.body.appendChild(notification);
-
-        // Remove after 5 seconds
-        setTimeout(() => {
-            notification.remove();
-        }, 5000);
-    }
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('app', () => ({
-            viewportHeight: null,
-            gaEvents() {
-
-                document.querySelectorAll('a[href^="mailto"]')
-                    .forEach(element => {
-
-                        element.addEventListener('click', (event) => {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                'event': 'email_lead'
-                            });
-                        })
-
-                    });
-
-                document.querySelectorAll('a[href^="tel:"]')
-                    .forEach(element => {
-
-                        element.addEventListener('click', (event) => {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                'event': 'phone_lead'
-                            });
-                        })
-
-                    });
-
-                document.querySelectorAll('.js-social-link')
-                    .forEach(element => {
-
-                        element.addEventListener('click', (event) => {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                'event': 'social_links'
-                            });
-                        })
-
-                    });
-
-
-
-
-
-
-            },
-            baseInit() {
-
-                viewportHeight = window.innerHeight * 0.01;
-                document.documentElement.style.setProperty('--vh', `${viewportHeight}px`);
-
-                const darkMode = Cookies.get('darkMode');
-
-                if (darkMode == 'true') {
-                    document.querySelector('html').classList.add('dark');
-                }
-
-
-            }
-        }))
-    });
+            }))
+        });
     </script>
 </body>
 

@@ -387,7 +387,7 @@ $menuItems = [
                                     class="w-auto inline-flex items-center justify-center relative leading-tight shadow-none overflow-hidden rounded-full border-default bg-primary-600 text-gray-600 py-2 px-5">
                                     <div class="relative inline-flex top-px flex-shrink-0">
                                         <div>
-                                            Contact Us</div>
+                                            Start Your Project</div>
                                     </div>
                                 </div>
                                 <div
@@ -470,7 +470,7 @@ $menuItems = [
                                         class="w-auto inline-flex items-center justify-center relative leading-tight shadow-none overflow-hidden rounded-full border-default bg-primary-600 text-gray-600 py-2 px-5">
                                         <div class="relative inline-flex top-px flex-shrink-0">
                                             <div>
-                                                Contact Us</div>
+                                                Start Your Project</div>
                                         </div>
                                     </div>
                                     <div

@@ -21,12 +21,12 @@ $n = count($logos);
 <body class="bg-white | dark:bg-grayDark-600" x-data="app()" x-init="baseInit(), gaEvents()">
     <?php include './elements/header.php'; ?>
     <script async src="<?php echo BASE_URL; ?>assets/javascript"></script>
-    <div class="fixed bottom-0 right-0 my-6 mx-8 z-50 group hidden opacity-0 pointer-events-none transition | md:block"
+    <div class="fixed bottom-0 right-0 z-50 group opacity-0 pointer-events-none transition my-6 ml-6 mr-8 | sm:my-8 sm:ml-8 sm:mr-12 | lg:my-10 lg:ml-10 lg:mr-16"
         x-data="{show: false,}"
         x-on:scroll.window="if (window.scrollY > window.innerHeight / 3) {show = true} else {show = false}if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000) {show = false}document.querySelector('.js-sticky-contact-svg').style.transform = 'rotate(' + (window.scrollY / 10) + 'deg)'"
         x-bind:class="{'opacity-100 pointer-events-auto': show,'opacity-0 pointer-events-none': !show,}"><a
             href="/contact/"
-            class="w-28 h-28 relative bg-primary-600 rounded-full flex items-center justify-center group">
+            class="w-20 h-20 | sm:w-24 sm:h-24 | lg:w-28 lg:h-28 relative bg-primary-600 rounded-full flex items-center justify-center group">
             <div class="text-2xl relative top-0.5">
                 👀</div>
             <div class="absolute top-0 left-0 w-full h-full p-2.5 animate-spin-slow">
@@ -183,16 +183,16 @@ $n = count($logos);
                         <div class="relative w-350vw h-350vw -ml-125vw || js-arched-image-container-419251-mobile">
                             <div class="w-full h-full relative || js-arched-image-inner-container-419251-mobile">
                                 <?php
-$aboutImages = glob('assets/images/about/*.{jpg,jpeg,png,webp}', GLOB_BRACE);
-foreach ($aboutImages as $index => $img): ?>
-                                <div class="absolute top-0 left-1/2 h-1/2 origin-bottom-left w-40vw || js-arched-image-419251-mobile"
-                                    data-index="<?=$index?>">
-                                    <div class="relative overflow-hidden w-full" style="padding-top: 100%;">
-                                        <img src="<?php echo BASE_URL . $img; ?>" alt="About Image <?=$index?>"
-                                            class="w-full h-full object-cover absolute top-0 left-0 rounded-2xl transform-gpu bg-gray-50 | dark:bg-grayDark-400 | lg:rounded-3xl"
-                                            width="800" height="800">
+                                $aboutImages = glob('assets/images/about/*.{jpg,jpeg,png,webp}', GLOB_BRACE);
+                                foreach ($aboutImages as $index => $img): ?>
+                                    <div class="absolute top-0 left-1/2 h-1/2 origin-bottom-left w-40vw || js-arched-image-419251-mobile"
+                                        data-index="<?= $index ?>">
+                                        <div class="relative overflow-hidden w-full" style="padding-top: 100%;">
+                                            <img src="<?php echo BASE_URL . $img; ?>" alt="About Image <?= $index ?>"
+                                                class="w-full h-full object-cover absolute top-0 left-0 rounded-2xl transform-gpu bg-gray-50 | dark:bg-grayDark-400 | lg:rounded-3xl"
+                                                width="800" height="800">
+                                        </div>
                                     </div>
-                                </div>
                                 <?php endforeach; ?>
                             </div>
                         </div>
@@ -278,18 +278,18 @@ foreach ($aboutImages as $index => $img): ?>
                         <div class="relative w-250vw h-250vw -ml-75vw || js-arched-image-container-419251-tablet">
                             <div class="w-full h-full relative || js-arched-image-inner-container-419251-tablet">
                                 <?php
-$aboutImages = glob('assets/images/about/*.{jpg,jpeg,png,webp}', GLOB_BRACE);
-foreach ($aboutImages as $index => $img): ?>
-                                <div class="absolute top-0 left-1/2 h-1/2 origin-bottom-left w-25vw || js-arched-image-419251-tablet"
-                                    data-index="<?=$index?>">
-                                    <div class="relative overflow-hidden w-full" style="padding-top: 100%;">
-                                        <picture class="w-full absolute top-0 left-0 w-full h-full ">
-                                            <img src="<?php echo BASE_URL . $img; ?>" alt="About Image <?=$index?>"
-                                                class="w-full h-full object-cover absolute top-0 left-0 rounded-2xl transform-gpu bg-gray-50 | dark:bg-grayDark-400 | lg:rounded-3xl"
-                                                width="800" height="800">
-                                        </picture>
+                                $aboutImages = glob('assets/images/about/*.{jpg,jpeg,png,webp}', GLOB_BRACE);
+                                foreach ($aboutImages as $index => $img): ?>
+                                    <div class="absolute top-0 left-1/2 h-1/2 origin-bottom-left w-25vw || js-arched-image-419251-tablet"
+                                        data-index="<?= $index ?>">
+                                        <div class="relative overflow-hidden w-full" style="padding-top: 100%;">
+                                            <picture class="w-full absolute top-0 left-0 w-full h-full ">
+                                                <img src="<?php echo BASE_URL . $img; ?>" alt="About Image <?= $index ?>"
+                                                    class="w-full h-full object-cover absolute top-0 left-0 rounded-2xl transform-gpu bg-gray-50 | dark:bg-grayDark-400 | lg:rounded-3xl"
+                                                    width="800" height="800">
+                                            </picture>
+                                        </div>
                                     </div>
-                                </div>
                                 <?php endforeach; ?>
                             </div>
                         </div>
@@ -375,18 +375,18 @@ foreach ($aboutImages as $index => $img): ?>
                         <div class="relative w-250vw h-250vw -ml-75vw || js-arched-image-container-419251-desktop">
                             <div class="w-full h-full relative || js-arched-image-inner-container-419251-desktop">
                                 <?php
-$aboutImages = glob('assets/images/about/*.{jpg,jpeg,png,webp}', GLOB_BRACE);
-foreach ($aboutImages as $index => $img): ?>
-                                <div class="absolute top-0 left-1/2 h-1/2 origin-bottom-left w-20vw || js-arched-image-419251-desktop"
-                                    data-index="<?=$index?>">
-                                    <div class="relative overflow-hidden w-full" style="padding-top: 100%;">
-                                        <picture class="w-full absolute top-0 left-0 w-full h-full ">
-                                            <img src="<?php echo BASE_URL . $img; ?>" alt="About Image <?=$index?>"
-                                                class="w-full h-full object-cover absolute top-0 left-0 rounded-2xl transform-gpu bg-gray-50 | dark:bg-grayDark-400 | lg:rounded-3xl"
-                                                width="800" height="800">
-                                        </picture>
+                                $aboutImages = glob('assets/images/about/*.{jpg,jpeg,png,webp}', GLOB_BRACE);
+                                foreach ($aboutImages as $index => $img): ?>
+                                    <div class="absolute top-0 left-1/2 h-1/2 origin-bottom-left w-20vw || js-arched-image-419251-desktop"
+                                        data-index="<?= $index ?>">
+                                        <div class="relative overflow-hidden w-full" style="padding-top: 100%;">
+                                            <picture class="w-full absolute top-0 left-0 w-full h-full ">
+                                                <img src="<?php echo BASE_URL . $img; ?>" alt="About Image <?= $index ?>"
+                                                    class="w-full h-full object-cover absolute top-0 left-0 rounded-2xl transform-gpu bg-gray-50 | dark:bg-grayDark-400 | lg:rounded-3xl"
+                                                    width="800" height="800">
+                                            </picture>
+                                        </div>
                                     </div>
-                                </div>
                                 <?php endforeach; ?>
                             </div>
                         </div>
@@ -711,17 +711,17 @@ foreach ($aboutImages as $index => $img): ?>
                             <div class="w-full || swiper || js-carousel-189">
                                 <div class="ease-linear || swiper-wrapper">
                                     <?php $pIndex = 0;
-foreach ($employeeList as $profile) {?>
-                                    <div class="px-2 | lg:px-3 | xl:px-4 | <?php echo $pIndex % 2 === 0 ? "mt:10 lg:mt-16" : ""; ?> || swiper-slide"
-                                        data-swiper-slide-index="<?php echo $pIndex; ?>">
-                                        <div class="w-full || js-profile-card-189">
-                                            <div x-data="profile" class="w-full flex flex-wrap relative group pl-px"
-                                                x-ref="profile" x-init="profileHover('201')">
-                                                <!-- <a href="#" class="w-full h-full absolute top-0 left-0 z-10">
+                                    foreach ($employeeList as $profile) { ?>
+                                        <div class="px-2 | lg:px-3 | xl:px-4 | <?php echo $pIndex % 2 === 0 ? "mt:10 lg:mt-16" : ""; ?> || swiper-slide"
+                                            data-swiper-slide-index="<?php echo $pIndex; ?>">
+                                            <div class="w-full || js-profile-card-189">
+                                                <div x-data="profile" class="w-full flex flex-wrap relative group pl-px"
+                                                    x-ref="profile" x-init="profileHover('201')">
+                                                    <!-- <a href="#" class="w-full h-full absolute top-0 left-0 z-10">
                                                     <div class="sr-only">
                                                         Andy's profile</div>
                                                 </a> -->
-                                                <!-- <div
+                                                    <!-- <div
                                                     class="absolute top-3 right-3 z-20 inline-flex items-center space-x-1.5">
                                                     <a href="#"
                                                         class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-600 transition-transform transform || xl:group-hover:rotate-90">
@@ -735,62 +735,63 @@ foreach ($employeeList as $profile) {?>
                                                         </svg>
                                                     </a>
                                                 </div> -->
-                                                <div class="w-full relative">
-                                                    <div class="absolute top-0 left-0 w-full h-full rounded-2xl overflow-hidden opacity-0 hidden | lg:rounded-3xl xl:flex || js-profile-images-201"
-                                                        x-ref="profileImages"
-                                                        x-bind:class="{'opacity-0' : !hovering,'opacity-100' : hovering,}">
-                                                        <img src="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=600&amp;q=100&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1704887804&amp;s=0ab1706115fb5536f8bec13610b3e50c"
-                                                            class="w-full h-full object-cover object-center absolute top-0 left-0"
-                                                            alt="Andy 4" loading="lazy" />
-                                                    </div>
-                                                    <div class="w-full rounded-2xl overflow-hidden bg-gray-50 | lg:rounded-3xl"
-                                                        x-bind:class="{'xl:opacity-0' : hovering,'opacity-100' : !hovering,}">
-                                                        <div class="relative overflow-hidden w-full"
-                                                            style="padding-top: 133.25%;">
-                                                            <picture
-                                                                class="w-full absolute top-0 left-0 w-full h-full ">
-                                                                <source type="image/webp"
-                                                                    srcset="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=400&amp;h=533&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=f4eb0ba70df536ec5c5cc81977e0dca3 400w, <?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=800&amp;h=1067&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=a6beebc09705dd00fdba9961e67df0ff 800w"
-                                                                    sizes="100vw">
-                                                                <img src="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=400&amp;h=533&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=f4eb0ba70df536ec5c5cc81977e0dca3"
-                                                                    srcset="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=400&amp;h=533&amp;q=95&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=0940deace985b06999187e866834bb9d 400w, <?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=800&amp;h=1067&amp;q=95&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=056c51c100e34c2f2c94eff64e4a7504 800w"
-                                                                    sizes="100vw" alt="profile image" class="w-full "
-                                                                    width="800" height="1067">
-                                                            </picture>
+                                                    <div class="w-full relative">
+                                                        <div class="absolute top-0 left-0 w-full h-full rounded-2xl overflow-hidden opacity-0 hidden | lg:rounded-3xl xl:flex || js-profile-images-201"
+                                                            x-ref="profileImages"
+                                                            x-bind:class="{'opacity-0' : !hovering,'opacity-100' : hovering,}">
+                                                            <img src="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=600&amp;q=100&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1704887804&amp;s=0ab1706115fb5536f8bec13610b3e50c"
+                                                                class="w-full h-full object-cover object-center absolute top-0 left-0"
+                                                                alt="Andy 4" loading="lazy" />
+                                                        </div>
+                                                        <div class="w-full rounded-2xl overflow-hidden bg-gray-50 | lg:rounded-3xl"
+                                                            x-bind:class="{'xl:opacity-0' : hovering,'opacity-100' : !hovering,}">
+                                                            <div class="relative overflow-hidden w-full"
+                                                                style="padding-top: 133.25%;">
+                                                                <picture
+                                                                    class="w-full absolute top-0 left-0 w-full h-full ">
+                                                                    <source type="image/webp"
+                                                                        srcset="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=400&amp;h=533&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=f4eb0ba70df536ec5c5cc81977e0dca3 400w, <?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=800&amp;h=1067&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=a6beebc09705dd00fdba9961e67df0ff 800w"
+                                                                        sizes="100vw">
+                                                                    <img src="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=400&amp;h=533&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=f4eb0ba70df536ec5c5cc81977e0dca3"
+                                                                        srcset="<?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=400&amp;h=533&amp;q=95&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=0940deace985b06999187e866834bb9d 400w, <?php echo BASE_URL . "assets/images/employees/" . $profile['name'] . ".png"; ?>?w=800&amp;h=1067&amp;q=95&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1705050203&amp;s=056c51c100e34c2f2c94eff64e4a7504 800w"
+                                                                        sizes="100vw" alt="profile image" class="w-full "
+                                                                        width="800" height="1067">
+                                                                </picture>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="w-full absolute bottom-0 left-0 pr-14 z-20">
-                                                    <div
-                                                        class="w-auto relative inline-flex flex-wrap rounded-tr-2xl pt-3 pointer-events-none pr-5 | lg:rounded-tr-3xl lg:pr-8 bg-white | dark:bg-grayDark-600">
-                                                        <svg id="Layer_1"
-                                                            class="w-10 h-10 | lg:w-12 lg:h-12 fill-current absolute -bottom-px right-px transform translate-x-full rotate-180 text-white dark:text-grayDark-600"
-                                                            version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0"
-                                                            viewBox="0 0 100 100" xml:space="preserve">
-                                                            <path
-                                                                d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
-                                                        </svg><svg id="Layer_1"
-                                                            class="w-10 h-10 | lg:w-12 lg:h-12 fill-current absolute top-px left-0 transform -translate-y-full rotate-180 text-white dark:text-grayDark-600"
-                                                            version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0"
-                                                            viewBox="0 0 100 100" xml:space="preserve">
-                                                            <path
-                                                                d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
-                                                        </svg>
-                                                        <div class="">
-                                                            <div class="dark:text-white">
-                                                                <?php echo $profile['name']; ?>
-                                                            </div>
-                                                            <div
-                                                                class="font-light text-gray-300 leading-tight text-sm | 4xl:text-base | dark:text-gray-200">
-                                                                <?php echo $profile['Designation']; ?>
+                                                    <div class="w-full absolute bottom-0 left-0 pr-14 z-20">
+                                                        <div
+                                                            class="w-auto relative inline-flex flex-wrap rounded-tr-2xl pt-3 pointer-events-none pr-5 | lg:rounded-tr-3xl lg:pr-8 bg-white | dark:bg-grayDark-600">
+                                                            <svg id="Layer_1"
+                                                                class="w-10 h-10 | lg:w-12 lg:h-12 fill-current absolute -bottom-px right-px transform translate-x-full rotate-180 text-white dark:text-grayDark-600"
+                                                                version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0"
+                                                                viewBox="0 0 100 100" xml:space="preserve">
+                                                                <path
+                                                                    d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
+                                                            </svg><svg id="Layer_1"
+                                                                class="w-10 h-10 | lg:w-12 lg:h-12 fill-current absolute top-px left-0 transform -translate-y-full rotate-180 text-white dark:text-grayDark-600"
+                                                                version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0"
+                                                                viewBox="0 0 100 100" xml:space="preserve">
+                                                                <path
+                                                                    d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
+                                                            </svg>
+                                                            <div class="">
+                                                                <div class="dark:text-white">
+                                                                    <?php echo $profile['name']; ?>
+                                                                </div>
+                                                                <div
+                                                                    class="font-light text-gray-300 leading-tight text-sm | 4xl:text-base | dark:text-gray-200">
+                                                                    <?php echo $profile['Designation']; ?>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <?php $pIndex++;}?>
+                                        <?php $pIndex++;
+                                    } ?>
                                 </div>
                             </div>
                         </div>
@@ -1842,45 +1843,45 @@ w-full border-b border-solid border-gray-100 pb-5 mb-5 | dark:border-grayDark-30
                                     <div class="ease-linear || swiper-wrapper"
                                         style="transition-duration: 8000ms; transform: translate3d(-3921.5px, 0px, 0px);">
                                         <?php foreach (array_slice($logos, -4) as $index => $logo): ?>
-                                        <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                            data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
-                                            style="width: 356.5px;">
-                                            <div
-                                                class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                <div class="relative rounded-xl overflow-hidden">
-                                                    <img src="<?php echo BASE_URL . $logo; ?>"
-                                                        class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                            <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
+                                                style="width: 356.5px;">
+                                                <div
+                                                    class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                    <div class="relative rounded-xl overflow-hidden">
+                                                        <img src="<?php echo BASE_URL . $logo; ?>"
+                                                            class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         <?php endforeach;
-foreach ($logos as $index => $logo): ?>
+                                        foreach ($logos as $index => $logo): ?>
 
-                                        <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
-                                            data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
-                                            <div
-                                                class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                <div class="relative rounded-xl overflow-hidden">
-                                                    <img src="<?php echo BASE_URL . $logo; ?>"
-                                                        class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                            <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
+                                                data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
+                                                <div
+                                                    class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                    <div class="relative rounded-xl overflow-hidden">
+                                                        <img src="<?php echo BASE_URL . $logo; ?>"
+                                                            class="w-176 h-40 | lg:w-144 lg:h-50" />
 
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         <?php endforeach;
-foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
+                                        foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
 
 
-                                        <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                            data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
-                                            <div
-                                                class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                <div class="relative rounded-xl overflow-hidden">
-                                                    <img src="<?php echo BASE_URL . $logo; ?>"
-                                                        class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                            <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
+                                                <div
+                                                    class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                    <div class="relative rounded-xl overflow-hidden">
+                                                        <img src="<?php echo BASE_URL . $logo; ?>"
+                                                            class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         <?php endforeach; ?>
 
                                     </div>
@@ -1907,45 +1908,45 @@ foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
                                     <div class="ease-linear || swiper-wrapper"
                                         style="transition-duration: 8000ms; transform: translate3d(-3921.5px, 0px, 0px);">
                                         <?php foreach (array_slice($logos, -4) as $index => $logo): ?>
-                                        <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                            data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
-                                            style="width: 356.5px;">
-                                            <div
-                                                class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                <div class="relative rounded-xl overflow-hidden">
-                                                    <img src="<?php echo BASE_URL . $logo; ?>"
-                                                        class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                            <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                data-swiper-slide-index="<?php echo $n - 4 - $index; ?>"
+                                                style="width: 356.5px;">
+                                                <div
+                                                    class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                    <div class="relative rounded-xl overflow-hidden">
+                                                        <img src="<?php echo BASE_URL . $logo; ?>"
+                                                            class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         <?php endforeach;
-foreach ($logos as $index => $logo): ?>
+                                        foreach ($logos as $index => $logo): ?>
 
-                                        <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
-                                            data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
-                                            <div
-                                                class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                <div class="relative rounded-xl overflow-hidden">
-                                                    <img src="<?php echo BASE_URL . $logo; ?>"
-                                                        class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                            <div class="px-2 | lg:px-3 xl:px-4 swiper-slide"
+                                                data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
+                                                <div
+                                                    class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                    <div class="relative rounded-xl overflow-hidden">
+                                                        <img src="<?php echo BASE_URL . $logo; ?>"
+                                                            class="w-176 h-40 | lg:w-144 lg:h-50" />
 
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         <?php endforeach;
-foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
+                                        foreach (array_slice($logos, 0, 4) as $index => $logo): ?>
 
 
-                                        <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
-                                            data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
-                                            <div
-                                                class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
-                                                <div class="relative rounded-xl overflow-hidden">
-                                                    <img src="<?php echo BASE_URL . $logo; ?>"
-                                                        class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                            <div class="px-2 | lg:px-3 xl:px-4 swiper-slide swiper-slide-duplicate"
+                                                data-swiper-slide-index="<?php echo $index; ?>" style="width: 356.5px;">
+                                                <div
+                                                    class="w-full flex justify-center items-center rounded-xl bg-gray-100 || js-logo-28 ">
+                                                    <div class="relative rounded-xl overflow-hidden">
+                                                        <img src="<?php echo BASE_URL . $logo; ?>"
+                                                            class="w-176 h-40 | lg:w-144 lg:h-50" />
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         <?php endforeach; ?>
 
                                     </div>
@@ -2292,10 +2293,10 @@ bg-primary-600 text-gray-600 py-2 px-5">
                                 <div class="w-56 hidden | dark:block">
                                     <picture>
                                         <source type="image/webp"
-                                            srcset="<?php echo BASE_URL . 'assets/images/main/'; ?>Google-Review-Badge-Alt-White.png?w=400&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1730706292&amp;s=43c12f508a6e32f13f825ad0387cdb92 400w"
+                                            srcset="<?php echo BASE_URL . 'assets/images/main/'; ?>Google-Review-Badge-White.png?w=400&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1730706292&amp;s=43c12f508a6e32f13f825ad0387cdb92 400w"
                                             sizes="100vw">
-                                        <img src="<?php echo BASE_URL . 'assets/images/main/'; ?>Google-Review-Badge-Alt-White.png?w=400&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1730706292&amp;s=43c12f508a6e32f13f825ad0387cdb92"
-                                            srcset="<?php echo BASE_URL . 'assets/images/main/'; ?>Google-Review-Badge-Alt-White.png?w=400&amp;q=100&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1730706292&amp;s=2ac84fce753617a910ae39be454f5bfd 400w"
+                                        <img src="<?php echo BASE_URL . 'assets/images/main/'; ?>Google-Review-Badge-White.png?w=400&amp;q=80&amp;fm=webp&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1730706292&amp;s=43c12f508a6e32f13f825ad0387cdb92"
+                                            srcset="<?php echo BASE_URL . 'assets/images/main/'; ?>Google-Review-Badge-White.png?w=400&amp;q=100&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;dm=1730706292&amp;s=2ac84fce753617a910ae39be454f5bfd 400w"
                                             sizes="100vw" alt="Google Review Badge Alt White" class=" w-full  "
                                             loading="lazy" width="400" height="35">
                                     </picture>
@@ -3210,2939 +3211,2939 @@ bg-gray-600 text-white | dark:bg-grayDark-400 dark:text-grayDark-100 py-2 px-5">
 
     <script src="https://player.vimeo.com/api/player.js"></script>
     <script>
-    window.SERVD_CSRF_TOKEN_NAME = "CRAFT_CSRF_TOKEN";
+        window.SERVD_CSRF_TOKEN_NAME = "CRAFT_CSRF_TOKEN";
 
-    function injectCSRF() {
-        var inputs = document.getElementsByName(window.SERVD_CSRF_TOKEN_NAME);
-        var len = inputs.length;
-        if (len > 0) {
-            var xhr = new XMLHttpRequest();
-            xhr.onload = function() {
-                if (xhr.status >= 200 && xhr.status <= 299) {
-                    var tokenInfo = JSON.parse(this.responseText);
-                    window.csrfTokenValue = tokenInfo.token;
-                    window.csrfTokenName = tokenInfo.name;
-                    for (var i = 0; i < len; i++) {
-                        inputs[i].setAttribute("value", tokenInfo.token);
+        function injectCSRF() {
+            var inputs = document.getElementsByName(window.SERVD_CSRF_TOKEN_NAME);
+            var len = inputs.length;
+            if (len > 0) {
+                var xhr = new XMLHttpRequest();
+                xhr.onload = function () {
+                    if (xhr.status >= 200 && xhr.status <= 299) {
+                        var tokenInfo = JSON.parse(this.responseText);
+                        window.csrfTokenValue = tokenInfo.token;
+                        window.csrfTokenName = tokenInfo.name;
+                        for (var i = 0; i < len; i++) {
+                            inputs[i].setAttribute("value", tokenInfo.token);
+                        }
+                        window.dispatchEvent(new CustomEvent("servd.csrfloaded", {
+                            detail: {
+                                token: tokenInfo.token
+                            }
+                        }));
+                    } else {
+                        window.dispatchEvent(new CustomEvent("servd.csrffailed"));
                     }
-                    window.dispatchEvent(new CustomEvent("servd.csrfloaded", {
-                        detail: {
-                            token: tokenInfo.token
-                        }
-                    }));
-                } else {
-                    window.dispatchEvent(new CustomEvent("servd.csrffailed"));
-                }
 
-            };
-            xhr.open("GET", "<?php echo BASE_URL . 'api/csrftoken/'; ?>");
-            xhr.send();
+                };
+                xhr.open("GET", "<?php echo BASE_URL . 'api/csrftoken/'; ?>");
+                xhr.send();
+            }
         }
-    }
-    setTimeout(function() {
-        if (!window.SERVD_MANUAL_CSRF_LOAD) {
-            injectCSRF();
-        }
-    }, 50);
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('cursor', () => ({
-            icon: 'arrow-up-right',
-            x: 0,
-            y: 0,
-            endX: (window.innerWidth / 2),
-            endY: (window.innerHeight / 2),
-            cursorVisible: true,
-            cursorEnlarged: false,
-            cursorHovering: false,
-            cursorDragging: false,
-            cursor: document.querySelector('.js-cursor'),
-            dragCursor: document.querySelector('.js-cursor-drag'),
-            init() {
+        setTimeout(function () {
+            if (!window.SERVD_MANUAL_CSRF_LOAD) {
+                injectCSRF();
+            }
+        }, 50);
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('cursor', () => ({
+                icon: 'arrow-up-right',
+                x: 0,
+                y: 0,
+                endX: (window.innerWidth / 2),
+                endY: (window.innerHeight / 2),
+                cursorVisible: true,
+                cursorEnlarged: false,
+                cursorHovering: false,
+                cursorDragging: false,
+                cursor: document.querySelector('.js-cursor'),
+                dragCursor: document.querySelector('.js-cursor-drag'),
+                init() {
 
-                _self = this;
+                    _self = this;
 
-                _self.dotSize = _self.cursor.offsetWidth;
+                    _self.dotSize = _self.cursor.offsetWidth;
 
-                _self.setupEventListeners();
+                    _self.setupEventListeners();
 
-            },
-            setupEventListeners() {
+                },
+                setupEventListeners() {
 
-                _self = this;
+                    _self = this;
 
-                // Drag
+                    // Drag
 
-                document.querySelectorAll('.js-cursor-trigger-drag').forEach((element) => {
+                    document.querySelectorAll('.js-cursor-trigger-drag').forEach((element) => {
 
-                    element.addEventListener('mouseover', function() {
+                        element.addEventListener('mouseover', function () {
 
-                        var icon = element.getAttribute('data-icon');
+                            var icon = element.getAttribute('data-icon');
 
-                        if (icon) {
-                            _self.icon = icon;
-                        } else {
-                            _self.icon = 'arrow-up-right';
-                        }
+                            if (icon) {
+                                _self.icon = icon;
+                            } else {
+                                _self.icon = 'arrow-up-right';
+                            }
 
-                        _self.cursorDragging = true;
-                        _self.cursorEnlarged = true;
+                            _self.cursorDragging = true;
+                            _self.cursorEnlarged = true;
 
-                        _self.toggleCursorDrag();
+                            _self.toggleCursorDrag();
+
+                        });
+
+                        element.addEventListener('mouseout', function () {
+
+                            _self.cursorDragging = false;
+                            _self.cursorEnlarged = false;
+
+                            _self.toggleCursorDrag();
+
+                        });
 
                     });
 
-                    element.addEventListener('mouseout', function() {
+                    // Position
 
-                        _self.cursorDragging = false;
-                        _self.cursorEnlarged = false;
+                    document.addEventListener('pointermove', function (event) {
 
-                        _self.toggleCursorDrag();
+                        _self.endX = event.clientX;
+                        _self.endY = event.clientY;
+
+                        _self.cursor.style.top = _self.endY + 'px';
+                        _self.cursor.style.left = _self.endX + 'px';
 
                     });
 
-                });
+                },
+                toggleCursorDrag() {
 
-                // Position
+                    _self = this;
 
-                document.addEventListener('pointermove', function(event) {
+                    if (_self.cursorDragging) {
 
-                    _self.endX = event.clientX;
-                    _self.endY = event.clientY;
+                        _self.dragCursor.classList.remove('scale-0');
+                        // _self.cursor.classList.remove('opacity-0');
+                        document.body.classList.add('no-cursor');
 
-                    _self.cursor.style.top = _self.endY + 'px';
-                    _self.cursor.style.left = _self.endX + 'px';
+                    } else {
 
-                });
+                        _self.dragCursor.classList.add('scale-0');
+                        // _self.cursor.classList.add('opacity-0');
+                        document.body.classList.remove('no-cursor');
 
-            },
-            toggleCursorDrag() {
+                    }
 
-                _self = this;
+                },
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('modal423709', () => ({
+                visible: false,
+                setupModal(id) {
 
-                if (_self.cursorDragging) {
+                    // Prevent keys from interferring with the video
 
-                    _self.dragCursor.classList.remove('scale-0');
-                    // _self.cursor.classList.remove('opacity-0');
-                    document.body.classList.add('no-cursor');
+                    navigator.mediaSession.setActionHandler('play', function () { });
+                    navigator.mediaSession.setActionHandler('pause', function () { });
+                    navigator.mediaSession.setActionHandler('seekbackward', function () { });
+                    navigator.mediaSession.setActionHandler('seekforward', function () { });
+                    navigator.mediaSession.setActionHandler('previoustrack', function () { });
+                    navigator.mediaSession.setActionHandler('nexttrack', function () { });
 
-                } else {
+                    // Get video elements
 
-                    _self.dragCursor.classList.add('scale-0');
-                    // _self.cursor.classList.add('opacity-0');
-                    document.body.classList.remove('no-cursor');
+                    const video = document.querySelector(`.js-modal-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
 
-                }
+                    const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
+                    const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
 
-            },
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('modal423709', () => ({
-            visible: false,
-            setupModal(id) {
+                    const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
+                    const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
 
-                // Prevent keys from interferring with the video
+                    const videoVolumeOnIcon = document.querySelector(
+                        `.js-modal-video-volume-on-icon-${id}`);
+                    const videoVolumeOffIcon = document.querySelector(
+                        `.js-modal-video-volume-off-icon-${id}`);
 
-                navigator.mediaSession.setActionHandler('play', function() {});
-                navigator.mediaSession.setActionHandler('pause', function() {});
-                navigator.mediaSession.setActionHandler('seekbackward', function() {});
-                navigator.mediaSession.setActionHandler('seekforward', function() {});
-                navigator.mediaSession.setActionHandler('previoustrack', function() {});
-                navigator.mediaSession.setActionHandler('nexttrack', function() {});
+                    // Video controls
 
-                // Get video elements
+                    if (video) {
 
-                const video = document.querySelector(`.js-modal-video-${id}`);
-                const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
+                        if (video.tagName == 'IFRAME') {
 
-                const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
-                const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
+                            const player = new Vimeo.Player(video);
 
-                const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
-                const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
+                            // Video controls
 
-                const videoVolumeOnIcon = document.querySelector(
-                    `.js-modal-video-volume-on-icon-${id}`);
-                const videoVolumeOffIcon = document.querySelector(
-                    `.js-modal-video-volume-off-icon-${id}`);
+                            videoSound.addEventListener('click', (event) => {
 
-                // Video controls
+                                player.getVolume().then(function (volume) {
 
-                if (video) {
-
-                    if (video.tagName == 'IFRAME') {
-
-                        const player = new Vimeo.Player(video);
-
-                        // Video controls
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            player.getVolume().then(function(volume) {
-
-                                if (videoVolumeOnIcon.classList.contains(
+                                    if (videoVolumeOnIcon.classList.contains(
                                         'hidden')) {
 
-                                    player.setVolume(1);
+                                        player.setVolume(1);
+                                        videoVolumeOnIcon.classList.remove('hidden');
+                                        videoVolumeOffIcon.classList.add('hidden');
+
+                                    } else {
+
+                                        player.setVolume(0);
+                                        videoVolumeOnIcon.classList.add('hidden');
+                                        videoVolumeOffIcon.classList.remove('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                            videoPlayPause.addEventListener('click', (event) => {
+
+                                player.getPaused().then(function (paused) {
+
+                                    if (paused) {
+
+                                        player.play();
+                                        videoPlayIcon.classList.add('hidden');
+                                        videoPauseIcon.classList.remove('hidden');
+
+                                    } else {
+
+                                        player.pause();
+                                        videoPlayIcon.classList.remove('hidden');
+                                        videoPauseIcon.classList.add('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                        } else {
+
+                            videoSound.addEventListener('click', (event) => {
+
+                                if (videoVolumeOnIcon.classList.contains('hidden')) {
+
+                                    video.muted = false;
                                     videoVolumeOnIcon.classList.remove('hidden');
                                     videoVolumeOffIcon.classList.add('hidden');
 
                                 } else {
 
-                                    player.setVolume(0);
+                                    video.muted = true;
                                     videoVolumeOnIcon.classList.add('hidden');
                                     videoVolumeOffIcon.classList.remove('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
 
-                            event.preventDefault();
+                            videoPlayPause.addEventListener('click', (event) => {
 
-                        });
+                                if (video.paused) {
 
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            player.getPaused().then(function(paused) {
-
-                                if (paused) {
-
-                                    player.play();
+                                    video.play();
                                     videoPlayIcon.classList.add('hidden');
                                     videoPauseIcon.classList.remove('hidden');
 
                                 } else {
 
-                                    player.pause();
+                                    video.pause();
                                     videoPlayIcon.classList.remove('hidden');
                                     videoPauseIcon.classList.add('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
-
-                            event.preventDefault();
-
-                        });
-
-                    } else {
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            if (videoVolumeOnIcon.classList.contains('hidden')) {
-
-                                video.muted = false;
-                                videoVolumeOnIcon.classList.remove('hidden');
-                                videoVolumeOffIcon.classList.add('hidden');
-
-                            } else {
-
-                                video.muted = true;
-                                videoVolumeOnIcon.classList.add('hidden');
-                                videoVolumeOffIcon.classList.remove('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            if (video.paused) {
-
-                                video.play();
-                                videoPlayIcon.classList.add('hidden');
-                                videoPauseIcon.classList.remove('hidden');
-
-                            } else {
-
-                                video.pause();
-                                videoPlayIcon.classList.remove('hidden');
-                                videoPauseIcon.classList.add('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                    }
-
-                }
-
-                this.$watch('visible', function(value) {
-
-                    if (value != false) {
-
-                        document.body.classList.add('overflow-hidden');
-
-                        // Video (Vimeo)
-
-                        if (video) {
-
-                            if (video.tagName == 'IFRAME') {
-
-                                const player = new Vimeo.Player(video);
-
-                                // Initialise video
-
-                                player.setCurrentTime(0);
-                                player.play();
-                                player.setVolume(1);
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        player.getCurrentTime().then(function(
-                                            seconds) {
-
-                                            player.getDuration().then(
-                                                function(duration) {
-
-                                                    videoProgress.style
-                                                        .width = (
-                                                            seconds /
-                                                            duration) *
-                                                        100 + '%';
-
-                                                });
-
-                                        });
-
-                                    }
-
-                                }, 100);
-
-                            } else {
-
-                                // Initialise video
-
-                                video.currentTime = 0;
-                                video.play();
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        videoProgress.style.width = (video
-                                                .currentTime / video.duration) *
-                                            100 + '%';
-
-                                    }
-
-                                }, 100);
-
-                            }
 
                         }
 
-
-                    } else {
-
-                        document.body.classList.remove('overflow-hidden');
                     }
 
-                });
+                    this.$watch('visible', function (value) {
 
-            },
-            closeModal(id) {
+                        if (value != false) {
 
-                this.visible = false;
+                            document.body.classList.add('overflow-hidden');
 
-                const video = document.querySelector('.js-modal-video-' + id);
-                const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+                            // Video (Vimeo)
 
-                if (video) {
+                            if (video) {
 
-                    if (video.tagName == 'IFRAME') {
+                                if (video.tagName == 'IFRAME') {
 
-                        const player = new Vimeo.Player(video);
+                                    const player = new Vimeo.Player(video);
 
-                        player.pause();
+                                    // Initialise video
+
+                                    player.setCurrentTime(0);
+                                    player.play();
+                                    player.setVolume(1);
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            player.getCurrentTime().then(function (
+                                                seconds) {
+
+                                                player.getDuration().then(
+                                                    function (duration) {
+
+                                                        videoProgress.style
+                                                            .width = (
+                                                                seconds /
+                                                                duration) *
+                                                            100 + '%';
+
+                                                    });
+
+                                            });
+
+                                        }
+
+                                    }, 100);
+
+                                } else {
+
+                                    // Initialise video
+
+                                    video.currentTime = 0;
+                                    video.play();
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            videoProgress.style.width = (video
+                                                .currentTime / video.duration) *
+                                                100 + '%';
+
+                                        }
+
+                                    }, 100);
+
+                                }
+
+                            }
 
 
-                    } else {
+                        } else {
 
-                        video.pause();
-                        videoProgress.style.width = '0%';
+                            document.body.classList.remove('overflow-hidden');
+                        }
 
-                    }
-                }
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('header', () => ({
-            headerSmall: false,
-            menu: false,
-            headerDirection: 'down',
-            headerPosition: 0,
-            updatedHeaderPosition: 0,
-            hideHeader: false,
-            darkMode: localStorage.darkMode === 'true' ? true : false,
-            updateHeader() {
-
-                const header = document.querySelector('.js-header');
-
-                if (window.scrollY > 10) {
-
-                    this.headerSmall = true;
-
-                    this.headerPosition = window.scrollY;
-
-                    if (this.headerPosition > this.updatedHeaderPosition) {
-
-                        this.headerDirection = 'down';
-
-                    } else {
-
-                        this.headerDirection = 'up';
-
-                    }
-
-                    this.updatedHeaderPosition = this.headerPosition;
-
-                } else {
-
-                    this.headerSmall = false;
-
-                }
-
-                let headerWidth = '60rem';
-                let headerWidthWide = '99vw';
-
-                ScrollTrigger.matchMedia({
-                    '(min-width: 1024px)': () => {
-
-                        headerWidth = '60rem';
-                        headerWidthWide = '99vw';
-
-                    },
-                    '(max-width: 1023px)': () => {
-
-                        headerWidth = '16rem';
-                        headerWidthWide = '99vw';
-
-                    }
-                });
-
-                if (window.scrollY > 10) {
-
-                    gsap.to(header, {
-                        duration: 0.6,
-                        width: headerWidth,
-                        ease: 'power4.out',
                     });
 
-                    header.classList.add('header-background');
+                },
+                closeModal(id) {
+
+                    this.visible = false;
+
+                    const video = document.querySelector('.js-modal-video-' + id);
+                    const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+
+                    if (video) {
+
+                        if (video.tagName == 'IFRAME') {
+
+                            const player = new Vimeo.Player(video);
+
+                            player.pause();
 
 
-                } else {
+                        } else {
 
-                    gsap.to(header, {
-                        duration: 0.6,
-                        width: headerWidthWide,
-                        ease: 'power4.out',
-                    });
+                            video.pause();
+                            videoProgress.style.width = '0%';
 
-                    header.classList.remove('header-background');
+                        }
+                    }
 
                 }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('header', () => ({
+                headerSmall: false,
+                menu: false,
+                headerDirection: 'down',
+                headerPosition: 0,
+                updatedHeaderPosition: 0,
+                hideHeader: false,
+                darkMode: localStorage.darkMode === 'true' ? true : false,
+                updateHeader() {
 
-            },
-            mobileMenu() {
+                    const header = document.querySelector('.js-header');
 
-                const header = document.querySelector('.js-header');
-                const mobileMenu = document.querySelector('.js-mobile-menu');
+                    if (window.scrollY > 10) {
 
-                let headerWidth = '60rem';
-                let headerWidthWide = '94vw';
+                        this.headerSmall = true;
 
-                ScrollTrigger.matchMedia({
-                    '(min-width: 1024px)': () => {
+                        this.headerPosition = window.scrollY;
 
-                        headerWidth = '60rem';
-                        headerWidthWide = '94vw';
+                        if (this.headerPosition > this.updatedHeaderPosition) {
 
-                    },
-                    '(max-width: 1023px)': () => {
+                            this.headerDirection = 'down';
 
-                        headerWidth = '16rem';
-                        headerWidthWide = '94vw';
+                        } else {
+
+                            this.headerDirection = 'up';
+
+                        }
+
+                        this.updatedHeaderPosition = this.headerPosition;
+
+                    } else {
+
+                        this.headerSmall = false;
 
                     }
-                });
 
-                this.$watch('menu', value => {
+                    let headerWidth = '60rem';
+                    let headerWidthWide = '99vw';
 
-                    if (value == 'mobileMenu') {
+                    ScrollTrigger.matchMedia({
+                        '(min-width: 1024px)': () => {
 
-                        document.body.classList.add('overflow-hidden');
+                            headerWidth = '60rem';
+                            headerWidthWide = '99vw';
+
+                        },
+                        '(max-width: 1023px)': () => {
+
+                            headerWidth = '16rem';
+                            headerWidthWide = '99vw';
+
+                        }
+                    });
+
+                    if (window.scrollY > 10) {
 
                         gsap.to(header, {
-                            duration: 0.4,
+                            duration: 0.6,
+                            width: headerWidth,
+                            ease: 'power4.out',
+                        });
+
+                        header.classList.add('header-background');
+
+
+                    } else {
+
+                        gsap.to(header, {
+                            duration: 0.6,
                             width: headerWidthWide,
                             ease: 'power4.out',
                         });
 
-                        gsap.to(mobileMenu, {
-                            duration: 0.4,
-                            delay: window.scrollY > 10 ? 0.2 : 0,
-                            height: '27.5rem',
-                            ease: 'power4.out',
-                        });
+                        header.classList.remove('header-background');
 
-                        gsap.to(mobileMenu, {
-                            duration: 1,
-                            delay: window.scrollY > 10 ? 0.3 : 0.1,
-                            opacity: 1,
-                            ease: 'power4.out',
-                        });
+                    }
+
+                },
+                mobileMenu() {
+
+                    const header = document.querySelector('.js-header');
+                    const mobileMenu = document.querySelector('.js-mobile-menu');
+
+                    let headerWidth = '60rem';
+                    let headerWidthWide = '94vw';
+
+                    ScrollTrigger.matchMedia({
+                        '(min-width: 1024px)': () => {
+
+                            headerWidth = '60rem';
+                            headerWidthWide = '94vw';
+
+                        },
+                        '(max-width: 1023px)': () => {
+
+                            headerWidth = '16rem';
+                            headerWidthWide = '94vw';
+
+                        }
+                    });
+
+                    this.$watch('menu', value => {
+
+                        if (value == 'mobileMenu') {
+
+                            document.body.classList.add('overflow-hidden');
+
+                            gsap.to(header, {
+                                duration: 0.4,
+                                width: headerWidthWide,
+                                ease: 'power4.out',
+                            });
+
+                            gsap.to(mobileMenu, {
+                                duration: 0.4,
+                                delay: window.scrollY > 10 ? 0.2 : 0,
+                                height: '27.5rem',
+                                ease: 'power4.out',
+                            });
+
+                            gsap.to(mobileMenu, {
+                                duration: 1,
+                                delay: window.scrollY > 10 ? 0.3 : 0.1,
+                                opacity: 1,
+                                ease: 'power4.out',
+                            });
 
 
-                        header.classList.add('header-background');
+                            header.classList.add('header-background');
 
-                    } else {
+                        } else {
 
-                        document.body.classList.remove('overflow-hidden');
+                            document.body.classList.remove('overflow-hidden');
 
-                        setTimeout(() => {
+                            setTimeout(() => {
+
+                                if (window.scrollY > 10) {
+
+                                    header.classList.add('header-background');
+
+                                } else {
+
+                                    header.classList.remove('header-background');
+
+                                }
+
+                            }, 400);
+
+                            gsap.to(mobileMenu, {
+                                duration: 0.6,
+                                opacity: 0,
+                                ease: 'power4.out',
+                            });
+
+                            gsap.to(mobileMenu, {
+                                duration: 0.4,
+                                height: '0rem',
+                                delay: 0.2,
+                                ease: 'power4.out',
+                            });
 
                             if (window.scrollY > 10) {
 
-                                header.classList.add('header-background');
+                                gsap.to(header, {
+                                    duration: 0.4,
+                                    delay: 0.4,
+                                    width: headerWidth,
+                                    ease: 'power4.out',
+                                });
 
                             } else {
 
-                                header.classList.remove('header-background');
+                                gsap.to(header, {
+                                    duration: 0.4,
+                                    delay: 0.4,
+                                    width: '99vw',
+                                    ease: 'power4.out',
+                                });
 
                             }
 
-                        }, 400);
+                        }
 
-                        gsap.to(mobileMenu, {
-                            duration: 0.6,
-                            opacity: 0,
-                            ease: 'power4.out',
-                        });
+                    });
 
-                        gsap.to(mobileMenu, {
-                            duration: 0.4,
-                            height: '0rem',
-                            delay: 0.2,
-                            ease: 'power4.out',
-                        });
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('archedImageCarouselMobile', () => ({
+                active: false,
+                confetti(id) {
 
-                        if (window.scrollY > 10) {
+                    emojisplosion({
+                        emojis: ["\ud83d\udcaf", "\u2728", "\ud83c\udf89", "\ud83c\udf8a",
+                            "\ud83c\udf7e", "\ud83c\udf88", "\ud83d\udca5"
+                        ],
+                        emojiCount: 50,
+                        physics: {
+                            fontSize: 40,
+                            rotationDeceleration: 1.001,
+                            initialVelocities: {
+                                y: {
+                                    max: -70,
+                                    min: -12,
+                                },
+                                x: {
+                                    max: 30,
+                                    min: -30,
+                                }
+                            },
+                        },
+                        position: () => ({
+                            // bottom center of the screen
+                            x: window.innerWidth / 2,
+                            y: window.innerHeight + 100,
+                        }),
+                        process(element) {
+                            element.style.zIndex = 1000;
 
-                            gsap.to(header, {
-                                duration: 0.4,
-                                delay: 0.4,
-                                width: headerWidth,
-                                ease: 'power4.out',
+                        },
+                    });
+
+                },
+                rotateArchedImages(id) {
+
+                    const container = document.querySelector(`.js-arched-image-container-${id}`);
+                    const innerContainer = document.querySelector(
+                        `.js-arched-image-inner-container-${id}`);
+                    const images = document.querySelectorAll(`.js-arched-image-${id}`);
+
+                    var config = {
+                        duration: 150,
+                        repeatDelay: 8,
+                        rotationMultiply: 18,
+                        rotationOffset: 55
+                    }
+
+                    images.forEach((image, index) => {
+                        image.style.transform =
+                            `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                        image.style.webkitTransform =
+                            `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                    });
+
+                    // Infinite rotation
+
+                    gsap.to(container, {
+                        duration: config.duration,
+                        rotation: -360,
+                        ease: 'none',
+                        repeat: -1
+                    });
+
+                    // Rotate inner container
+
+                    ScrollTrigger.matchMedia({
+                        '(min-width: 1280px)': () => {
+
+                            gsap.to(innerContainer, {
+                                scrollTrigger: {
+                                    trigger: container,
+                                    scrub: true,
+                                    start: 'top center',
+                                    end: 'bottom bottom'
+                                },
+                                rotation: -40,
+                                ease: 'none',
                             });
 
-                        } else {
-
-                            gsap.to(header, {
-                                duration: 0.4,
-                                delay: 0.4,
-                                width: '99vw',
-                                ease: 'power4.out',
-                            });
-
                         }
-
-                    }
-
-                });
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('archedImageCarouselMobile', () => ({
-            active: false,
-            confetti(id) {
-
-                emojisplosion({
-                    emojis: ["\ud83d\udcaf", "\u2728", "\ud83c\udf89", "\ud83c\udf8a",
-                        "\ud83c\udf7e", "\ud83c\udf88", "\ud83d\udca5"
-                    ],
-                    emojiCount: 50,
-                    physics: {
-                        fontSize: 40,
-                        rotationDeceleration: 1.001,
-                        initialVelocities: {
-                            y: {
-                                max: -70,
-                                min: -12,
-                            },
-                            x: {
-                                max: 30,
-                                min: -30,
-                            }
-                        },
-                    },
-                    position: () => ({
-                        // bottom center of the screen
-                        x: window.innerWidth / 2,
-                        y: window.innerHeight + 100,
-                    }),
-                    process(element) {
-                        element.style.zIndex = 1000;
-
-                    },
-                });
-
-            },
-            rotateArchedImages(id) {
-
-                const container = document.querySelector(`.js-arched-image-container-${id}`);
-                const innerContainer = document.querySelector(
-                    `.js-arched-image-inner-container-${id}`);
-                const images = document.querySelectorAll(`.js-arched-image-${id}`);
-
-                var config = {
-                    duration: 150,
-                    repeatDelay: 8,
-                    rotationMultiply: 18,
-                    rotationOffset: 55
-                }
-
-                images.forEach((image, index) => {
-                    image.style.transform =
-                        `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                    image.style.webkitTransform =
-                        `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                });
-
-                // Infinite rotation
-
-                gsap.to(container, {
-                    duration: config.duration,
-                    rotation: -360,
-                    ease: 'none',
-                    repeat: -1
-                });
-
-                // Rotate inner container
-
-                ScrollTrigger.matchMedia({
-                    '(min-width: 1280px)': () => {
-
-                        gsap.to(innerContainer, {
-                            scrollTrigger: {
-                                trigger: container,
-                                scrub: true,
-                                start: 'top center',
-                                end: 'bottom bottom'
-                            },
-                            rotation: -40,
-                            ease: 'none',
-                        });
-
-                    }
-                });
-
-                // Move first child to end of container
-
-                const interval = new TimelineMax({
-                    repeat: -1,
-                    repeatDelay: config.repeatDelay,
-                }).call(function() {
-
-                    // Get first and last child
-
-                    const firstChild = innerContainer.firstElementChild;
-                    const lastChild = innerContainer.lastElementChild;
-
-                    // Get index of last child
-
-                    const index = parseInt(lastChild.getAttribute('data-index'));
-
-                    // Set index of first child to index of last child + 1
-
-                    firstChild.setAttribute('data-index', index + 1);
-
-                    // Get new index of first child
-
-                    const newIndex = parseInt(firstChild.getAttribute('data-index'));
-
-                    // ${(newIndex * config.rotationMultiply) - config.rotationOffset}deg
-                    // Set rotation of first child with transform rotate and webkit transform rotate
-
-                    firstChild.style.transform =
-                        `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                    firstChild.style.webkitTransform =
-                        `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-
-                    // Append first child to end of container
-
-                    innerContainer.appendChild(firstChild);
-
-                });
-
-                setTimeout(() => {
-
-                    this.active = true;
-
-                }, 300);
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('archedImageCarouseTablet', () => ({
-            active: false,
-            confetti(id) {
-
-                emojisplosion({
-                    emojis: ["\ud83d\udcaf", "\u2728", "\ud83c\udf89", "\ud83c\udf8a",
-                        "\ud83c\udf7e", "\ud83c\udf88", "\ud83d\udca5"
-                    ],
-                    emojiCount: 50,
-                    physics: {
-                        fontSize: 40,
-                        rotationDeceleration: 1.001,
-                        initialVelocities: {
-                            y: {
-                                max: -70,
-                                min: -12,
-                            },
-                            x: {
-                                max: 30,
-                                min: -30,
-                            }
-                        },
-                    },
-                    position: () => ({
-                        // bottom center of the screen
-                        x: window.innerWidth / 2,
-                        y: window.innerHeight + 100,
-                    }),
-                    process(element) {
-                        element.style.zIndex = 1000;
-
-                    },
-                });
-
-            },
-            rotateArchedImages(id) {
-
-                const container = document.querySelector(`.js-arched-image-container-${id}`);
-                const innerContainer = document.querySelector(
-                    `.js-arched-image-inner-container-${id}`);
-                const images = document.querySelectorAll(`.js-arched-image-${id}`);
-
-                var config = {
-                    duration: 200,
-                    repeatDelay: 9.5,
-                    rotationMultiply: 15,
-                    rotationOffset: 55
-                }
-
-                images.forEach((image, index) => {
-                    image.style.transform =
-                        `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                    image.style.webkitTransform =
-                        `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                });
-
-                // Infinite rotation
-
-                gsap.to(container, {
-                    duration: config.duration,
-                    rotation: -360,
-                    ease: 'none',
-                    repeat: -1
-                });
-
-                // Rotate inner container
-
-                ScrollTrigger.matchMedia({
-                    '(min-width: 1280px)': () => {
-
-                        gsap.to(innerContainer, {
-                            scrollTrigger: {
-                                trigger: container,
-                                scrub: true,
-                                start: 'top center',
-                                end: 'bottom bottom'
-                            },
-                            rotation: -40,
-                            ease: 'none',
-                        });
-
-                    }
-                });
-
-                // Move first child to end of container
-
-                const interval = new TimelineMax({
-                    repeat: -1,
-                    repeatDelay: config.repeatDelay,
-                }).call(function() {
-
-                    // Get first and last child
-
-                    const firstChild = innerContainer.firstElementChild;
-                    const lastChild = innerContainer.lastElementChild;
-
-                    // Get index of last child
-
-                    const index = parseInt(lastChild.getAttribute('data-index'));
-
-                    // Set index of first child to index of last child + 1
-
-                    firstChild.setAttribute('data-index', index + 1);
-
-                    // Get new index of first child
-
-                    const newIndex = parseInt(firstChild.getAttribute('data-index'));
-
-                    // ${(newIndex * config.rotationMultiply) - config.rotationOffset}deg
-                    // Set rotation of first child with transform rotate and webkit transform rotate
-
-                    firstChild.style.transform =
-                        `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                    firstChild.style.webkitTransform =
-                        `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-
-                    // Append first child to end of container
-
-                    innerContainer.appendChild(firstChild);
-
-                });
-
-                setTimeout(() => {
-
-                    this.active = true;
-
-                }, 300);
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('archedImageCarouselDesktop', () => ({
-            active: false,
-            confetti(id) {
-
-                emojisplosion({
-                    emojis: ["\ud83d\udcaf", "\u2728", "\ud83c\udf89", "\ud83c\udf8a",
-                        "\ud83c\udf7e", "\ud83c\udf88", "\ud83d\udca5"
-                    ],
-                    emojiCount: 50,
-                    physics: {
-                        fontSize: 40,
-                        rotationDeceleration: 1.001,
-                        initialVelocities: {
-                            y: {
-                                max: -70,
-                                min: -12,
-                            },
-                            x: {
-                                max: 30,
-                                min: -30,
-                            }
-                        },
-                    },
-                    position: () => ({
-                        // bottom center of the screen
-                        x: window.innerWidth / 2,
-                        y: window.innerHeight + 100,
-                    }),
-                    process(element) {
-                        element.style.zIndex = 1000;
-
-                    },
-                });
-
-            },
-            rotateArchedImages(id) {
-
-                const container = document.querySelector(`.js-arched-image-container-${id}`);
-                const innerContainer = document.querySelector(
-                    `.js-arched-image-inner-container-${id}`);
-                const images = document.querySelectorAll(`.js-arched-image-${id}`);
-
-                var config = {
-                    duration: 300,
-                    repeatDelay: 10,
-                    rotationMultiply: 12,
-                    rotationOffset: 55
-                }
-
-                images.forEach((image, index) => {
-                    image.style.transform =
-                        `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                    image.style.webkitTransform =
-                        `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                });
-
-                // Infinite rotation
-
-                gsap.to(container, {
-                    duration: config.duration,
-                    rotation: -360,
-                    ease: 'none',
-                    repeat: -1
-                });
-
-                // Rotate inner container
-
-                ScrollTrigger.matchMedia({
-                    '(min-width: 1280px)': () => {
-
-                        gsap.to(innerContainer, {
-                            scrollTrigger: {
-                                trigger: container,
-                                scrub: true,
-                                start: 'top center',
-                                end: 'bottom bottom'
-                            },
-                            rotation: -40,
-                            ease: 'none',
-                        });
-
-                    }
-                });
-
-                // Move first child to end of container
-
-                const interval = new TimelineMax({
-                    repeat: -1,
-                    repeatDelay: config.repeatDelay,
-                }).call(function() {
-
-                    // Get first and last child
-
-                    const firstChild = innerContainer.firstElementChild;
-                    const lastChild = innerContainer.lastElementChild;
-
-                    // Get index of last child
-
-                    const index = parseInt(lastChild.getAttribute('data-index'));
-
-                    // Set index of first child to index of last child + 1
-
-                    firstChild.setAttribute('data-index', index + 1);
-
-                    // Get new index of first child
-
-                    const newIndex = parseInt(firstChild.getAttribute('data-index'));
-
-                    // ${(newIndex * config.rotationMultiply) - config.rotationOffset}deg
-                    // Set rotation of first child with transform rotate and webkit transform rotate
-
-                    firstChild.style.transform =
-                        `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-                    firstChild.style.webkitTransform =
-                        `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
-
-                    // Append first child to end of container
-
-                    innerContainer.appendChild(firstChild);
-
-                });
-
-                setTimeout(() => {
-
-                    this.active = true;
-
-                }, 300);
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('videoFile', () => ({
-            playing: true,
-            muted: true,
-            hovering: false,
-            paused: false,
-            initVideoFile(id) {
-
-                // Get elements
-
-                const video = document.querySelector(`.js-video-${id}`);
-                const videoProgress = document.querySelector(`.js-video-progress-${id}`);
-                const videoTimer = document.querySelector(`.js-video-timer-${id}`);
-
-
-                // Set initial state
-
-
-
-                // Set video progress + timer
-
-                setInterval(() => {
-
-                    if (videoProgress) {
-
-                        videoProgress.style.width = (video.currentTime / video.duration) *
-                            100 + '%';
-
-                    }
-
-                    if (videoTimer) {
-
-                        const minutes = Math.floor(video.currentTime / 60);
-                        const seconds = Math.floor(video.currentTime - minutes * 60);
-                        const minuteValue = minutes >= 10 ? minutes : '0' + minutes;
-                        const secondValue = seconds >= 10 ? seconds : '0' + seconds;
-
-                        videoTimer.innerHTML = minuteValue + ':' + secondValue;
-
-                    }
-
-                }, 10);
-
-                // Check to see if video is playing or muted
-
-                setInterval(() => {
-
-                    if (video.paused) {
-
-                        if (video.muted) {
-                            this.playing = false;
-                            this.paused = false;
-                        } else {
-                            this.playing = false;
-                            this.paused = true;
-                        }
-
-                    } else {
-                        if (!this.hovering) {
-                            this.playing = true;
-                        }
-                    }
-
-                    if (video.muted) {
-                        this.muted = true;
-                    } else {
-                        this.muted = false;
-                    }
-
-                }, 100);
-
-
-                window.addEventListener('scroll', (e) => {
-
-                    if (video) {
-
-                        const videoTop = video.getBoundingClientRect().top;
-                        const videoBottom = video.getBoundingClientRect().bottom;
-
-                        if (video.classList.contains('js-video-with-sound')) {
-
-                            if (videoTop > window.innerHeight || videoBottom < 0) {
-                                video.pause();
-                                video.muted = true;
-                            }
-
-                        }
-
-                    }
-
-                });
-
-
-
-                video.addEventListener('ended', () => {
-
-                    if (!video.hasAttribute('loop')) {
-
-                        video.currentTime = 0;
-                        video.muted = true;
-                        videoProgress.style.width = 0;
-                        video.pause();
-
-                    }
-
-
-                });
-
-
-
-            },
-            toggleSound(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-
-                if (this.muted) {
-
-                    videos.forEach(video => {
-                        video.pause();
-                        video.muted = true;
                     });
 
-                    video.play();
+                    // Move first child to end of container
 
-                    video.muted = false;
-                    this.muted = false;
+                    const interval = new TimelineMax({
+                        repeat: -1,
+                        repeatDelay: config.repeatDelay,
+                    }).call(function () {
 
-                    this.$dispatch('component-cursor', {
-                        icon: 'volume-on'
-                    });
+                        // Get first and last child
 
-                } else {
+                        const firstChild = innerContainer.firstElementChild;
+                        const lastChild = innerContainer.lastElementChild;
 
-                    video.muted = true;
-                    this.muted = true;
+                        // Get index of last child
 
-                    this.$dispatch('component-cursor', {
-                        icon: 'volume-off'
-                    });
+                        const index = parseInt(lastChild.getAttribute('data-index'));
 
-                }
+                        // Set index of first child to index of last child + 1
 
+                        firstChild.setAttribute('data-index', index + 1);
 
-            },
-            togglePreview(id, status) {
+                        // Get new index of first child
 
-                this.hovering = status;
+                        const newIndex = parseInt(firstChild.getAttribute('data-index'));
 
-                const video = document.querySelector('.js-video-' + id);
+                        // ${(newIndex * config.rotationMultiply) - config.rotationOffset}deg
+                        // Set rotation of first child with transform rotate and webkit transform rotate
 
-                if (this.hovering && this.muted) {
+                        firstChild.style.transform =
+                            `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                        firstChild.style.webkitTransform =
+                            `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
 
-                    video.currentTime = 0;
-                    video.play();
+                        // Append first child to end of container
 
-                }
+                        innerContainer.appendChild(firstChild);
 
-                if (!this.hovering && this.muted) {
-
-                    video.pause();
-                    video.currentTime = 0;
-
-                }
-
-
-            },
-            togglePause(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-
-                if (this.paused) {
-
-                    videos.forEach(video => {
-                        video.pause();
-                    });
-
-                    video.play();
-                    this.paused = false;
-                    this.playing = true;
-
-                } else {
-
-                    video.pause();
-                    this.paused = true;
-                    this.playing = false;
-
-                }
-
-            },
-            toggleVideo(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-                const videosWithVolumeControls = document.querySelectorAll(
-                    '.js-video-with-volume-controls');
-                const videosPlaying = document.querySelectorAll('.js-video-playing');
-
-                videosPlaying.forEach(video => {
-                    if (!video.muted && !video.classList.contains('js-video-with-sound')) {
-                        video.muted = true;
-                    } else {
-                        video.pause();
-                        video.muted = true;
-                        video.currentTime = 0;
-                    }
-                });
-
-                if (this.playing) {
-
-                    video.pause();
-                    video.muted = true;
-                    this.playing = false;
-                    this.hovering = false;
-
-                } else {
-
-                    videosWithVolumeControls.forEach(video => {
-                        video.pause();
-                    });
-
-                    video.currentTime = 0;
-                    video.muted = false;
-                    video.play();
-                    this.playing = true;
-                    this.hovering = false;
-
-                }
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('profile', () => ({
-            hovering: false,
-            profileHover(id) {
-
-                const profile = this.$refs.profile;
-                const images = this.$refs.profileImages.querySelectorAll('img');
-
-                let index = 0;
-                let interval;
-
-                function flickThroughImages() {
-
-                    interval = setInterval(() => {
-
-                        images.forEach((image, i) => {
-
-                            if (i == index) {
-                                image.classList.remove('hidden');
-                            } else {
-                                image.classList.add('hidden');
-                            }
-
-                        })
-
-                        index++;
-
-                        if (index >= images.length) {
-                            index = 0;
-                        }
-
-                    }, 200);
-
-                }
-
-                clearInterval(interval);
-                setTimeout(flickThroughImages(), 200);
-
-                profile.addEventListener('mouseenter', () => {
-
-                    this.hovering = true;
-                    clearInterval(interval);
-                    setTimeout(flickThroughImages(), 200);
-
-                    // setTimeout(() => {
-                    //    this.hovering = false;
-                    //    clearInterval(interval);
-                    // }, 1000);
-
-                });
-
-                profile.addEventListener('mouseleave', () => {
-
-                    this.hovering = false;
-                    clearInterval(interval);
-
-                });
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('entriesProfiles', () => ({
-            carousel(id) {
-
-                const profileCards = document.querySelectorAll('.js-profile-card-' + id);
-
-                const carousel = new Swiper('.js-carousel-' + id, {
-                    slidesPerView: 1.6,
-                    loop: true,
-                    speed: 10000,
-                    autoplay: {
-                        delay: 0,
-                    },
-                    breakpoints: {
-                        640: {
-                            speed: 10000,
-                            slidesPerView: 2,
-                        },
-                        768: {
-                            speed: 20000,
-                            slidesPerView: 2.5,
-                        },
-                        1024: {
-                            speed: 20000,
-                            slidesPerView: 3.5,
-                        },
-                        1280: {
-                            speed: 20000,
-                            slidesPerView: 4,
-                        },
-                        2100: {
-                            speed: 20000,
-                            slidesPerView: 5,
-                        },
-                    },
-
-                });
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('statistic', () => ({
-            countUp(id) {
-
-                const statistics = document.querySelectorAll(`.js-statistic-${id}`);
-
-                statistics.forEach(statistic => {
-
-                    const character = statistic.dataset.character;
-                    const delay = statistic.dataset.delay;
-
-                    let goToCharacterPosition = statistic.querySelector(
-                            `.js-statistic-${id}-character[data-character="${character}"]`)
-                        .offsetTop;
-                    let goToCharacterWidth = statistic.querySelector(
-                            `.js-statistic-${id}-character[data-character="${character}"]`)
-                        .offsetWidth;
-
-                    this.animate(id, statistic, goToCharacterWidth, goToCharacterPosition);
-
-                    // window.addEventListener('resize', () => {
-
-                    //     goToCharacterWidth = statistic.querySelector(`.js-statistic-${id}-character[data-character="${character}"]`).offsetWidth;
-                    //     goToCharacterPosition = statistic.querySelector(`.js-statistic-${id}-character[data-character="${character}"]`).offsetTop;
-
-                    //     this.animate(id, statistic, goToCharacterWidth, goToCharacterPosition);
-
-                    // });
-
-
-                });
-
-            },
-            animate(id, statistic, goToCharacterWidth, goToCharacterPosition) {
-
-                gsap.to(statistic.querySelectorAll(`.js-statistic-${id}-characters > div`), {
-                    duration: 1.5,
-                    y: -goToCharacterPosition,
-                    ease: 'power4.inOut',
-                    scrollTrigger: {
-                        trigger: statistic,
-                        start: 'top 90%',
-                    }
-                });
-
-                gsap.to(statistic, {
-                    duration: 0.5,
-                    width: goToCharacterWidth,
-                    ease: 'power1.out',
-                    scrollTrigger: {
-                        trigger: statistic,
-                        start: 'top 90%',
-                    }
-                });
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('statistics', () => ({
-            isStart: true,
-            isEnd: false,
-            carousel(id) {
-
-                const carousel = new Swiper(`.js-carousel-${id}`, {
-                    slidesPerView: 1,
-                    navigation: {
-                        nextEl: '.js-carousel-next-' + id,
-                        prevEl: '.js-carousel-prev-' + id,
-                    },
-                    breakpoints: {
-                        768: {
-                            slidesPerView: 2,
-                        },
-                        1024: {
-                            slidesPerView: 3,
-                        },
-                        1280: {
-                            slidesPerView: 4,
-                        },
-                    },
-                });
-
-                carousel.on('slideChange', () => {
-                    this.isStart = carousel.isBeginning;
-                    this.isEnd = carousel.isEnd;
-                });
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('logosDoubleCarousel', () => ({
-            carousel(id) {
-
-                const carousels = document.querySelectorAll(`.js-carousel-${id}`);
-
-                carousels.forEach((carousel, index) => {
-
-                    const swiper = new Swiper(carousel, {
-                        slidesPerView: 2,
-                        spaceBetween: 0,
-                        loop: true,
-                        allowTouchMove: false,
-                        autoplay: {
-                            delay: 0,
-                            disableOnInteraction: false,
-                            reverseDirection: index % 2 === 0 ? false : true,
-                        },
-                        speed: 10000,
-                        grabCursor: false,
-                        mousewheelControl: false,
-                        keyboardControl: false,
-                        breakpoints: {
-                            640: {
-                                slidesPerView: 3,
-                            },
-                            768: {
-                                slidesPerView: 3.5,
-                            },
-                            1024: {
-                                slidesPerView: 4,
-                            },
-                            1280: {
-                                slidesPerView: 4,
-                            },
-                            1400: {
-                                slidesPerView: 5,
-                            },
-                            2100: {
-                                slidesPerView: 6,
-                            },
-                        }
                     });
 
                     setTimeout(() => {
 
-                        swiper.update();
-                        swiper.autoplay.start();
+                        this.active = true;
 
-                    }, 1000);
+                    }, 300);
+
+                }
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('archedImageCarouseTablet', () => ({
+                active: false,
+                confetti(id) {
+
+                    emojisplosion({
+                        emojis: ["\ud83d\udcaf", "\u2728", "\ud83c\udf89", "\ud83c\udf8a",
+                            "\ud83c\udf7e", "\ud83c\udf88", "\ud83d\udca5"
+                        ],
+                        emojiCount: 50,
+                        physics: {
+                            fontSize: 40,
+                            rotationDeceleration: 1.001,
+                            initialVelocities: {
+                                y: {
+                                    max: -70,
+                                    min: -12,
+                                },
+                                x: {
+                                    max: 30,
+                                    min: -30,
+                                }
+                            },
+                        },
+                        position: () => ({
+                            // bottom center of the screen
+                            x: window.innerWidth / 2,
+                            y: window.innerHeight + 100,
+                        }),
+                        process(element) {
+                            element.style.zIndex = 1000;
+
+                        },
+                    });
+
+                },
+                rotateArchedImages(id) {
+
+                    const container = document.querySelector(`.js-arched-image-container-${id}`);
+                    const innerContainer = document.querySelector(
+                        `.js-arched-image-inner-container-${id}`);
+                    const images = document.querySelectorAll(`.js-arched-image-${id}`);
+
+                    var config = {
+                        duration: 200,
+                        repeatDelay: 9.5,
+                        rotationMultiply: 15,
+                        rotationOffset: 55
+                    }
+
+                    images.forEach((image, index) => {
+                        image.style.transform =
+                            `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                        image.style.webkitTransform =
+                            `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                    });
+
+                    // Infinite rotation
+
+                    gsap.to(container, {
+                        duration: config.duration,
+                        rotation: -360,
+                        ease: 'none',
+                        repeat: -1
+                    });
+
+                    // Rotate inner container
+
+                    ScrollTrigger.matchMedia({
+                        '(min-width: 1280px)': () => {
+
+                            gsap.to(innerContainer, {
+                                scrollTrigger: {
+                                    trigger: container,
+                                    scrub: true,
+                                    start: 'top center',
+                                    end: 'bottom bottom'
+                                },
+                                rotation: -40,
+                                ease: 'none',
+                            });
+
+                        }
+                    });
+
+                    // Move first child to end of container
+
+                    const interval = new TimelineMax({
+                        repeat: -1,
+                        repeatDelay: config.repeatDelay,
+                    }).call(function () {
+
+                        // Get first and last child
+
+                        const firstChild = innerContainer.firstElementChild;
+                        const lastChild = innerContainer.lastElementChild;
+
+                        // Get index of last child
+
+                        const index = parseInt(lastChild.getAttribute('data-index'));
+
+                        // Set index of first child to index of last child + 1
+
+                        firstChild.setAttribute('data-index', index + 1);
+
+                        // Get new index of first child
+
+                        const newIndex = parseInt(firstChild.getAttribute('data-index'));
+
+                        // ${(newIndex * config.rotationMultiply) - config.rotationOffset}deg
+                        // Set rotation of first child with transform rotate and webkit transform rotate
+
+                        firstChild.style.transform =
+                            `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                        firstChild.style.webkitTransform =
+                            `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+
+                        // Append first child to end of container
+
+                        innerContainer.appendChild(firstChild);
+
+                    });
+
+                    setTimeout(() => {
+
+                        this.active = true;
+
+                    }, 300);
+
+                }
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('archedImageCarouselDesktop', () => ({
+                active: false,
+                confetti(id) {
+
+                    emojisplosion({
+                        emojis: ["\ud83d\udcaf", "\u2728", "\ud83c\udf89", "\ud83c\udf8a",
+                            "\ud83c\udf7e", "\ud83c\udf88", "\ud83d\udca5"
+                        ],
+                        emojiCount: 50,
+                        physics: {
+                            fontSize: 40,
+                            rotationDeceleration: 1.001,
+                            initialVelocities: {
+                                y: {
+                                    max: -70,
+                                    min: -12,
+                                },
+                                x: {
+                                    max: 30,
+                                    min: -30,
+                                }
+                            },
+                        },
+                        position: () => ({
+                            // bottom center of the screen
+                            x: window.innerWidth / 2,
+                            y: window.innerHeight + 100,
+                        }),
+                        process(element) {
+                            element.style.zIndex = 1000;
+
+                        },
+                    });
+
+                },
+                rotateArchedImages(id) {
+
+                    const container = document.querySelector(`.js-arched-image-container-${id}`);
+                    const innerContainer = document.querySelector(
+                        `.js-arched-image-inner-container-${id}`);
+                    const images = document.querySelectorAll(`.js-arched-image-${id}`);
+
+                    var config = {
+                        duration: 300,
+                        repeatDelay: 10,
+                        rotationMultiply: 12,
+                        rotationOffset: 55
+                    }
+
+                    images.forEach((image, index) => {
+                        image.style.transform =
+                            `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                        image.style.webkitTransform =
+                            `rotate(${(index * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                    });
+
+                    // Infinite rotation
+
+                    gsap.to(container, {
+                        duration: config.duration,
+                        rotation: -360,
+                        ease: 'none',
+                        repeat: -1
+                    });
+
+                    // Rotate inner container
+
+                    ScrollTrigger.matchMedia({
+                        '(min-width: 1280px)': () => {
+
+                            gsap.to(innerContainer, {
+                                scrollTrigger: {
+                                    trigger: container,
+                                    scrub: true,
+                                    start: 'top center',
+                                    end: 'bottom bottom'
+                                },
+                                rotation: -40,
+                                ease: 'none',
+                            });
+
+                        }
+                    });
+
+                    // Move first child to end of container
+
+                    const interval = new TimelineMax({
+                        repeat: -1,
+                        repeatDelay: config.repeatDelay,
+                    }).call(function () {
+
+                        // Get first and last child
+
+                        const firstChild = innerContainer.firstElementChild;
+                        const lastChild = innerContainer.lastElementChild;
+
+                        // Get index of last child
+
+                        const index = parseInt(lastChild.getAttribute('data-index'));
+
+                        // Set index of first child to index of last child + 1
+
+                        firstChild.setAttribute('data-index', index + 1);
+
+                        // Get new index of first child
+
+                        const newIndex = parseInt(firstChild.getAttribute('data-index'));
+
+                        // ${(newIndex * config.rotationMultiply) - config.rotationOffset}deg
+                        // Set rotation of first child with transform rotate and webkit transform rotate
+
+                        firstChild.style.transform =
+                            `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+                        firstChild.style.webkitTransform =
+                            `rotate(${(newIndex * config.rotationMultiply) - config.rotationOffset}deg) translateX(-50%)`;
+
+                        // Append first child to end of container
+
+                        innerContainer.appendChild(firstChild);
+
+                    });
+
+                    setTimeout(() => {
+
+                        this.active = true;
+
+                    }, 300);
+
+                }
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('videoFile', () => ({
+                playing: true,
+                muted: true,
+                hovering: false,
+                paused: false,
+                initVideoFile(id) {
+
+                    // Get elements
+
+                    const video = document.querySelector(`.js-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-video-progress-${id}`);
+                    const videoTimer = document.querySelector(`.js-video-timer-${id}`);
+
+
+                    // Set initial state
+
+
+
+                    // Set video progress + timer
+
+                    setInterval(() => {
+
+                        if (videoProgress) {
+
+                            videoProgress.style.width = (video.currentTime / video.duration) *
+                                100 + '%';
+
+                        }
+
+                        if (videoTimer) {
+
+                            const minutes = Math.floor(video.currentTime / 60);
+                            const seconds = Math.floor(video.currentTime - minutes * 60);
+                            const minuteValue = minutes >= 10 ? minutes : '0' + minutes;
+                            const secondValue = seconds >= 10 ? seconds : '0' + seconds;
+
+                            videoTimer.innerHTML = minuteValue + ':' + secondValue;
+
+                        }
+
+                    }, 10);
+
+                    // Check to see if video is playing or muted
+
+                    setInterval(() => {
+
+                        if (video.paused) {
+
+                            if (video.muted) {
+                                this.playing = false;
+                                this.paused = false;
+                            } else {
+                                this.playing = false;
+                                this.paused = true;
+                            }
+
+                        } else {
+                            if (!this.hovering) {
+                                this.playing = true;
+                            }
+                        }
+
+                        if (video.muted) {
+                            this.muted = true;
+                        } else {
+                            this.muted = false;
+                        }
+
+                    }, 100);
+
+
+                    window.addEventListener('scroll', (e) => {
+
+                        if (video) {
+
+                            const videoTop = video.getBoundingClientRect().top;
+                            const videoBottom = video.getBoundingClientRect().bottom;
+
+                            if (video.classList.contains('js-video-with-sound')) {
+
+                                if (videoTop > window.innerHeight || videoBottom < 0) {
+                                    video.pause();
+                                    video.muted = true;
+                                }
+
+                            }
+
+                        }
+
+                    });
+
+
+
+                    video.addEventListener('ended', () => {
+
+                        if (!video.hasAttribute('loop')) {
+
+                            video.currentTime = 0;
+                            video.muted = true;
+                            videoProgress.style.width = 0;
+                            video.pause();
+
+                        }
+
+
+                    });
+
+
+
+                },
+                toggleSound(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+
+                    if (this.muted) {
+
+                        videos.forEach(video => {
+                            video.pause();
+                            video.muted = true;
+                        });
+
+                        video.play();
+
+                        video.muted = false;
+                        this.muted = false;
+
+                        this.$dispatch('component-cursor', {
+                            icon: 'volume-on'
+                        });
+
+                    } else {
+
+                        video.muted = true;
+                        this.muted = true;
+
+                        this.$dispatch('component-cursor', {
+                            icon: 'volume-off'
+                        });
+
+                    }
+
+
+                },
+                togglePreview(id, status) {
+
+                    this.hovering = status;
+
+                    const video = document.querySelector('.js-video-' + id);
+
+                    if (this.hovering && this.muted) {
+
+                        video.currentTime = 0;
+                        video.play();
+
+                    }
+
+                    if (!this.hovering && this.muted) {
+
+                        video.pause();
+                        video.currentTime = 0;
+
+                    }
+
+
+                },
+                togglePause(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+
+                    if (this.paused) {
+
+                        videos.forEach(video => {
+                            video.pause();
+                        });
+
+                        video.play();
+                        this.paused = false;
+                        this.playing = true;
+
+                    } else {
+
+                        video.pause();
+                        this.paused = true;
+                        this.playing = false;
+
+                    }
+
+                },
+                toggleVideo(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+                    const videosWithVolumeControls = document.querySelectorAll(
+                        '.js-video-with-volume-controls');
+                    const videosPlaying = document.querySelectorAll('.js-video-playing');
+
+                    videosPlaying.forEach(video => {
+                        if (!video.muted && !video.classList.contains('js-video-with-sound')) {
+                            video.muted = true;
+                        } else {
+                            video.pause();
+                            video.muted = true;
+                            video.currentTime = 0;
+                        }
+                    });
+
+                    if (this.playing) {
+
+                        video.pause();
+                        video.muted = true;
+                        this.playing = false;
+                        this.hovering = false;
+
+                    } else {
+
+                        videosWithVolumeControls.forEach(video => {
+                            video.pause();
+                        });
+
+                        video.currentTime = 0;
+                        video.muted = false;
+                        video.play();
+                        this.playing = true;
+                        this.hovering = false;
+
+                    }
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('profile', () => ({
+                hovering: false,
+                profileHover(id) {
+
+                    const profile = this.$refs.profile;
+                    const images = this.$refs.profileImages.querySelectorAll('img');
+
+                    let index = 0;
+                    let interval;
+
+                    function flickThroughImages() {
+
+                        interval = setInterval(() => {
+
+                            images.forEach((image, i) => {
+
+                                if (i == index) {
+                                    image.classList.remove('hidden');
+                                } else {
+                                    image.classList.add('hidden');
+                                }
+
+                            })
+
+                            index++;
+
+                            if (index >= images.length) {
+                                index = 0;
+                            }
+
+                        }, 200);
+
+                    }
+
+                    clearInterval(interval);
+                    setTimeout(flickThroughImages(), 200);
+
+                    profile.addEventListener('mouseenter', () => {
+
+                        this.hovering = true;
+                        clearInterval(interval);
+                        setTimeout(flickThroughImages(), 200);
+
+                        // setTimeout(() => {
+                        //    this.hovering = false;
+                        //    clearInterval(interval);
+                        // }, 1000);
+
+                    });
+
+                    profile.addEventListener('mouseleave', () => {
+
+                        this.hovering = false;
+                        clearInterval(interval);
+
+                    });
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('entriesProfiles', () => ({
+                carousel(id) {
+
+                    const profileCards = document.querySelectorAll('.js-profile-card-' + id);
+
+                    const carousel = new Swiper('.js-carousel-' + id, {
+                        slidesPerView: 1.6,
+                        loop: true,
+                        speed: 10000,
+                        autoplay: {
+                            delay: 0,
+                        },
+                        breakpoints: {
+                            640: {
+                                speed: 10000,
+                                slidesPerView: 2,
+                            },
+                            768: {
+                                speed: 20000,
+                                slidesPerView: 2.5,
+                            },
+                            1024: {
+                                speed: 20000,
+                                slidesPerView: 3.5,
+                            },
+                            1280: {
+                                speed: 20000,
+                                slidesPerView: 4,
+                            },
+                            2100: {
+                                speed: 20000,
+                                slidesPerView: 5,
+                            },
+                        },
+
+                    });
+
+                }
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('statistic', () => ({
+                countUp(id) {
+
+                    const statistics = document.querySelectorAll(`.js-statistic-${id}`);
+
+                    statistics.forEach(statistic => {
+
+                        const character = statistic.dataset.character;
+                        const delay = statistic.dataset.delay;
+
+                        let goToCharacterPosition = statistic.querySelector(
+                            `.js-statistic-${id}-character[data-character="${character}"]`)
+                            .offsetTop;
+                        let goToCharacterWidth = statistic.querySelector(
+                            `.js-statistic-${id}-character[data-character="${character}"]`)
+                            .offsetWidth;
+
+                        this.animate(id, statistic, goToCharacterWidth, goToCharacterPosition);
+
+                        // window.addEventListener('resize', () => {
+
+                        //     goToCharacterWidth = statistic.querySelector(`.js-statistic-${id}-character[data-character="${character}"]`).offsetWidth;
+                        //     goToCharacterPosition = statistic.querySelector(`.js-statistic-${id}-character[data-character="${character}"]`).offsetTop;
+
+                        //     this.animate(id, statistic, goToCharacterWidth, goToCharacterPosition);
+
+                        // });
+
+
+                    });
+
+                },
+                animate(id, statistic, goToCharacterWidth, goToCharacterPosition) {
+
+                    gsap.to(statistic.querySelectorAll(`.js-statistic-${id}-characters > div`), {
+                        duration: 1.5,
+                        y: -goToCharacterPosition,
+                        ease: 'power4.inOut',
+                        scrollTrigger: {
+                            trigger: statistic,
+                            start: 'top 90%',
+                        }
+                    });
+
+                    gsap.to(statistic, {
+                        duration: 0.5,
+                        width: goToCharacterWidth,
+                        ease: 'power1.out',
+                        scrollTrigger: {
+                            trigger: statistic,
+                            start: 'top 90%',
+                        }
+                    });
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('statistics', () => ({
+                isStart: true,
+                isEnd: false,
+                carousel(id) {
+
+                    const carousel = new Swiper(`.js-carousel-${id}`, {
+                        slidesPerView: 1,
+                        navigation: {
+                            nextEl: '.js-carousel-next-' + id,
+                            prevEl: '.js-carousel-prev-' + id,
+                        },
+                        breakpoints: {
+                            768: {
+                                slidesPerView: 2,
+                            },
+                            1024: {
+                                slidesPerView: 3,
+                            },
+                            1280: {
+                                slidesPerView: 4,
+                            },
+                        },
+                    });
+
+                    carousel.on('slideChange', () => {
+                        this.isStart = carousel.isBeginning;
+                        this.isEnd = carousel.isEnd;
+                    });
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('logosDoubleCarousel', () => ({
+                carousel(id) {
+
+                    const carousels = document.querySelectorAll(`.js-carousel-${id}`);
+
+                    carousels.forEach((carousel, index) => {
+
+                        const swiper = new Swiper(carousel, {
+                            slidesPerView: 2,
+                            spaceBetween: 0,
+                            loop: true,
+                            allowTouchMove: false,
+                            autoplay: {
+                                delay: 0,
+                                disableOnInteraction: false,
+                                reverseDirection: index % 2 === 0 ? false : true,
+                            },
+                            speed: 10000,
+                            grabCursor: false,
+                            mousewheelControl: false,
+                            keyboardControl: false,
+                            breakpoints: {
+                                640: {
+                                    slidesPerView: 3,
+                                },
+                                768: {
+                                    slidesPerView: 3.5,
+                                },
+                                1024: {
+                                    slidesPerView: 4,
+                                },
+                                1280: {
+                                    slidesPerView: 4,
+                                },
+                                1400: {
+                                    slidesPerView: 5,
+                                },
+                                2100: {
+                                    slidesPerView: 6,
+                                },
+                            }
+                        });
+
+                        setTimeout(() => {
+
+                            swiper.update();
+                            swiper.autoplay.start();
+
+                        }, 1000);
+
+                        window.addEventListener('resize', () => {
+
+                            clearTimeout(window.resizedFinished);
+
+                            window.resizedFinished = setTimeout(function () {
+
+                                swiper.update();
+                                swiper.autoplay.start();
+
+                            }, 50);
+
+                        });
+
+                        const logos = carousel.querySelectorAll(`.js-logo-${id}`);
+
+                        // ScrollTrigger.matchMedia({
+                        //     '(min-width: 1280px)': () => {
+
+                        //         gsap.to(logos, {
+                        //             scrollTrigger: {
+                        //                 trigger: logos,
+                        //                 scrub: true,
+                        //                 start: 'top 110%',
+                        //                 end: 'bottom top'
+                        //             },
+                        //             x: index % 2 === 0 ? 100 : -100,
+                        //             ease: 'none',
+                        //         });
+
+                        //     }
+                        // });
+
+
+                    });
+
+                }
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('modal428063', () => ({
+                visible: false,
+                setupModal(id) {
+
+                    // Prevent keys from interferring with the video
+
+                    navigator.mediaSession.setActionHandler('play', function () { });
+                    navigator.mediaSession.setActionHandler('pause', function () { });
+                    navigator.mediaSession.setActionHandler('seekbackward', function () { });
+                    navigator.mediaSession.setActionHandler('seekforward', function () { });
+                    navigator.mediaSession.setActionHandler('previoustrack', function () { });
+                    navigator.mediaSession.setActionHandler('nexttrack', function () { });
+
+                    // Get video elements
+
+                    const video = document.querySelector(`.js-modal-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
+
+                    const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
+                    const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
+
+                    const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
+                    const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
+
+                    const videoVolumeOnIcon = document.querySelector(
+                        `.js-modal-video-volume-on-icon-${id}`);
+                    const videoVolumeOffIcon = document.querySelector(
+                        `.js-modal-video-volume-off-icon-${id}`);
+
+                    // Video controls
+
+                    if (video) {
+
+                        if (video.tagName == 'IFRAME') {
+
+                            const player = new Vimeo.Player(video);
+
+                            // Video controls
+
+                            videoSound.addEventListener('click', (event) => {
+
+                                player.getVolume().then(function (volume) {
+
+                                    if (videoVolumeOnIcon.classList.contains(
+                                        'hidden')) {
+
+                                        player.setVolume(1);
+                                        videoVolumeOnIcon.classList.remove('hidden');
+                                        videoVolumeOffIcon.classList.add('hidden');
+
+                                    } else {
+
+                                        player.setVolume(0);
+                                        videoVolumeOnIcon.classList.add('hidden');
+                                        videoVolumeOffIcon.classList.remove('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                            videoPlayPause.addEventListener('click', (event) => {
+
+                                player.getPaused().then(function (paused) {
+
+                                    if (paused) {
+
+                                        player.play();
+                                        videoPlayIcon.classList.add('hidden');
+                                        videoPauseIcon.classList.remove('hidden');
+
+                                    } else {
+
+                                        player.pause();
+                                        videoPlayIcon.classList.remove('hidden');
+                                        videoPauseIcon.classList.add('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                        } else {
+
+                            videoSound.addEventListener('click', (event) => {
+
+                                if (videoVolumeOnIcon.classList.contains('hidden')) {
+
+                                    video.muted = false;
+                                    videoVolumeOnIcon.classList.remove('hidden');
+                                    videoVolumeOffIcon.classList.add('hidden');
+
+                                } else {
+
+                                    video.muted = true;
+                                    videoVolumeOnIcon.classList.add('hidden');
+                                    videoVolumeOffIcon.classList.remove('hidden');
+
+                                }
+
+                                event.preventDefault();
+
+                            });
+
+                            videoPlayPause.addEventListener('click', (event) => {
+
+                                if (video.paused) {
+
+                                    video.play();
+                                    videoPlayIcon.classList.add('hidden');
+                                    videoPauseIcon.classList.remove('hidden');
+
+                                } else {
+
+                                    video.pause();
+                                    videoPlayIcon.classList.remove('hidden');
+                                    videoPauseIcon.classList.add('hidden');
+
+                                }
+
+                                event.preventDefault();
+
+                            });
+
+                        }
+
+                    }
+
+                    this.$watch('visible', function (value) {
+
+                        if (value != false) {
+
+                            document.body.classList.add('overflow-hidden');
+
+                            // Video (Vimeo)
+
+                            if (video) {
+
+                                if (video.tagName == 'IFRAME') {
+
+                                    const player = new Vimeo.Player(video);
+
+                                    // Initialise video
+
+                                    player.setCurrentTime(0);
+                                    player.play();
+                                    player.setVolume(1);
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            player.getCurrentTime().then(function (
+                                                seconds) {
+
+                                                player.getDuration().then(
+                                                    function (duration) {
+
+                                                        videoProgress.style
+                                                            .width = (
+                                                                seconds /
+                                                                duration) *
+                                                            100 + '%';
+
+                                                    });
+
+                                            });
+
+                                        }
+
+                                    }, 100);
+
+                                } else {
+
+                                    // Initialise video
+
+                                    video.currentTime = 0;
+                                    video.play();
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            videoProgress.style.width = (video
+                                                .currentTime / video.duration) *
+                                                100 + '%';
+
+                                        }
+
+                                    }, 100);
+
+                                }
+
+                            }
+
+
+                        } else {
+
+                            document.body.classList.remove('overflow-hidden');
+                        }
+
+                    });
+
+                },
+                closeModal(id) {
+
+                    this.visible = false;
+
+                    const video = document.querySelector('.js-modal-video-' + id);
+                    const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+
+                    if (video) {
+
+                        if (video.tagName == 'IFRAME') {
+
+                            const player = new Vimeo.Player(video);
+
+                            player.pause();
+
+
+                        } else {
+
+                            video.pause();
+                            videoProgress.style.width = '0%';
+
+                        }
+                    }
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('featureQuote', () => ({
+                crossBrowserClasses(id) {
+
+                    const isWindows = navigator.platform.indexOf('Win') > -1;
+                    const isAndroid = navigator.userAgent.toLowerCase().indexOf("android") > -1;
+
+                    const elements = document.querySelectorAll(`.js-cross-browser-${id}`);
+
+                    elements.forEach(element => {
+
+                        if (isWindows) {
+
+                            const windowsRemove = element.getAttribute('data-windows-remove')
+                                .split('|');
+                            const windowsAdd = element.getAttribute('data-windows-add').split(
+                                '|');
+
+                            element.classList.remove(...windowsRemove);
+                            element.classList.add(...windowsAdd);
+
+                        }
+
+                        if (isAndroid) {
+
+                            const androidRemove = element.getAttribute('data-android-remove')
+                                .split('|');
+                            const androidAdd = element.getAttribute('data-android-add').split(
+                                '|');
+
+                            element.classList.remove(...androidRemove);
+                            element.classList.add(...androidAdd);
+
+                        }
+
+                    });
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('videoFile', () => ({
+                playing: true,
+                muted: true,
+                hovering: false,
+                paused: false,
+                initVideoFile(id) {
+
+                    // Get elements
+
+                    const video = document.querySelector(`.js-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-video-progress-${id}`);
+                    const videoTimer = document.querySelector(`.js-video-timer-${id}`);
+
+
+                    // Set initial state
+
+                    this.playing = false;
+                    this.muted = false;
+
+
+                    // Set video progress + timer
+
+                    setInterval(() => {
+
+                        if (videoProgress) {
+
+                            videoProgress.style.width = (video.currentTime / video.duration) *
+                                100 + '%';
+
+                        }
+
+                        if (videoTimer) {
+
+                            const minutes = Math.floor(video.currentTime / 60);
+                            const seconds = Math.floor(video.currentTime - minutes * 60);
+                            const minuteValue = minutes >= 10 ? minutes : '0' + minutes;
+                            const secondValue = seconds >= 10 ? seconds : '0' + seconds;
+
+                            videoTimer.innerHTML = minuteValue + ':' + secondValue;
+
+                        }
+
+                    }, 10);
+
+                    // Check to see if video is playing or muted
+
+                    setInterval(() => {
+
+                        if (video.paused) {
+
+                            if (video.muted) {
+                                this.playing = false;
+                                this.paused = false;
+                            } else {
+                                this.playing = false;
+                                this.paused = true;
+                            }
+
+                        } else {
+                            if (!this.hovering) {
+                                this.playing = true;
+                            }
+                        }
+
+                        if (video.muted) {
+                            this.muted = true;
+                        } else {
+                            this.muted = false;
+                        }
+
+                    }, 100);
+
+
+                    window.addEventListener('scroll', (e) => {
+
+                        if (video) {
+
+                            const videoTop = video.getBoundingClientRect().top;
+                            const videoBottom = video.getBoundingClientRect().bottom;
+
+                            if (video.classList.contains('js-video-with-sound')) {
+
+                                if (videoTop > window.innerHeight || videoBottom < 0) {
+                                    video.pause();
+                                    video.muted = true;
+                                }
+
+                            }
+
+                        }
+
+                    });
+
+
+
+                    video.addEventListener('ended', () => {
+
+                        if (!video.hasAttribute('loop')) {
+
+                            video.currentTime = 0;
+                            video.muted = true;
+                            videoProgress.style.width = 0;
+                            video.pause();
+
+                        }
+
+
+                    });
+
+
+
+                },
+                toggleSound(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+
+                    if (this.muted) {
+
+                        videos.forEach(video => {
+                            video.pause();
+                            video.muted = true;
+                        });
+
+                        video.play();
+
+                        video.muted = false;
+                        this.muted = false;
+
+                        this.$dispatch('component-cursor', {
+                            icon: 'volume-on'
+                        });
+
+                    } else {
+
+                        video.muted = true;
+                        this.muted = true;
+
+                        this.$dispatch('component-cursor', {
+                            icon: 'volume-off'
+                        });
+
+                    }
+
+
+                },
+                togglePreview(id, status) {
+
+                    this.hovering = status;
+
+                    const video = document.querySelector('.js-video-' + id);
+
+                    if (this.hovering && this.muted) {
+
+                        video.currentTime = 0;
+                        video.play();
+
+                    }
+
+                    if (!this.hovering && this.muted) {
+
+                        video.pause();
+                        video.currentTime = 0;
+
+                    }
+
+
+                },
+                togglePause(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+
+                    if (this.paused) {
+
+                        videos.forEach(video => {
+                            video.pause();
+                        });
+
+                        video.play();
+                        this.paused = false;
+                        this.playing = true;
+
+                    } else {
+
+                        video.pause();
+                        this.paused = true;
+                        this.playing = false;
+
+                    }
+
+                },
+                toggleVideo(id) {
+
+                    const video = document.querySelector('.js-video-' + id);
+                    const videos = document.querySelectorAll('.js-video');
+                    const videosWithVolumeControls = document.querySelectorAll(
+                        '.js-video-with-volume-controls');
+                    const videosPlaying = document.querySelectorAll('.js-video-playing');
+
+                    videosPlaying.forEach(video => {
+                        if (!video.muted && !video.classList.contains('js-video-with-sound')) {
+                            video.muted = true;
+                        } else {
+                            video.pause();
+                            video.muted = true;
+                            video.currentTime = 0;
+                        }
+                    });
+
+                    if (this.playing) {
+
+                        video.pause();
+                        video.muted = true;
+                        this.playing = false;
+                        this.hovering = false;
+
+                    } else {
+
+                        videosWithVolumeControls.forEach(video => {
+                            video.pause();
+                        });
+
+                        video.currentTime = 0;
+                        video.muted = false;
+                        video.play();
+                        this.playing = true;
+                        this.hovering = false;
+
+                    }
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('videoQuoteColumns', () => ({
+                isStart: true,
+                isEnd: false,
+                carousel(id) {
+
+                    const carousel = new Swiper(`.js-carousel-${id}`, {
+                        slidesPerView: 1.5,
+                        cssMode: true,
+                        navigation: {
+                            nextEl: '.js-carousel-next-' + id,
+                            prevEl: '.js-carousel-prev-' + id,
+                        },
+                        breakpoints: {
+                            768: {
+                                slidesPerView: 2.5,
+                            },
+                            960: {
+                                slidesPerView: 3,
+                            },
+                            1024: {
+                                slidesPerView: 3,
+                            },
+                            1280: {
+                                slidesPerView: 4,
+                            },
+                        },
+                    });
+
+                    carousel.on('slideChange', () => {
+                        this.isStart = carousel.isBeginning;
+                        this.isEnd = carousel.isEnd;
+                    });
+
+                }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('reviews', () => ({
+                isStart: true,
+                isEnd: false,
+                carousel(id) {
+
+                    const carousel = new Swiper('.js-carousel-' + id, {
+                        slidesPerView: 1.2,
+                        spaceBetween: 0,
+                        navigation: {
+                            nextEl: '.js-carousel-next-' + id,
+                            prevEl: '.js-carousel-prev-' + id,
+                        },
+                        breakpoints: {
+                            640: {
+                                slidesPerView: 1.4,
+                            },
+                            768: {
+                                slidesPerView: 1.7,
+                            },
+                            1024: {
+                                slidesPerView: 1.7,
+                                slidesOffsetBefore: 30,
+                            },
+                            1280: {
+                                slidesPerView: 2.3,
+                                slidesOffsetBefore: 30,
+                            },
+                            2100: {
+                                slidesPerView: 3.2,
+                                slidesOffsetBefore: 30,
+                            }
+                        },
+                    });
+
+                    carousel.on('slideChange', () => {
+                        this.isStart = carousel.isBeginning;
+                        this.isEnd = carousel.isEnd;
+                    });
+
+                }
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('headingImageCarousel', () => ({
+                carousel(id) {
+
+                    const images = document.querySelectorAll('.js-image-' + id);
+
+                    const carousel = new Swiper('.js-carousel-' + id, {
+                        slidesPerView: 3,
+                        loop: true,
+                        speed: 10000,
+                        autoplay: {
+                            delay: 0,
+                        },
+                        breakpoints: {
+                            640: {
+                                slidesPerView: 5,
+                            },
+                            1024: {
+                                slidesPerView: 6,
+                            },
+                            1280: {
+                                slidesPerView: 8,
+                            },
+                            2100: {
+                                slidesPerView: 9,
+                            }
+                        },
+
+                    });
 
                     window.addEventListener('resize', () => {
 
                         clearTimeout(window.resizedFinished);
 
-                        window.resizedFinished = setTimeout(function() {
+                        window.resizedFinished = setTimeout(function () {
 
-                            swiper.update();
-                            swiper.autoplay.start();
+                            carousel.update();
+                            carousel.autoplay.start();
 
                         }, 50);
 
                     });
 
-                    const logos = carousel.querySelectorAll(`.js-logo-${id}`);
-
-                    // ScrollTrigger.matchMedia({
-                    //     '(min-width: 1280px)': () => {
-
-                    //         gsap.to(logos, {
-                    //             scrollTrigger: {
-                    //                 trigger: logos,
-                    //                 scrub: true,
-                    //                 start: 'top 110%',
-                    //                 end: 'bottom top'
-                    //             },
-                    //             x: index % 2 === 0 ? 100 : -100,
-                    //             ease: 'none',
-                    //         });
-
-                    //     }
-                    // });
-
-
-                });
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('modal428063', () => ({
-            visible: false,
-            setupModal(id) {
-
-                // Prevent keys from interferring with the video
-
-                navigator.mediaSession.setActionHandler('play', function() {});
-                navigator.mediaSession.setActionHandler('pause', function() {});
-                navigator.mediaSession.setActionHandler('seekbackward', function() {});
-                navigator.mediaSession.setActionHandler('seekforward', function() {});
-                navigator.mediaSession.setActionHandler('previoustrack', function() {});
-                navigator.mediaSession.setActionHandler('nexttrack', function() {});
-
-                // Get video elements
-
-                const video = document.querySelector(`.js-modal-video-${id}`);
-                const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
-
-                const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
-                const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
-
-                const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
-                const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
-
-                const videoVolumeOnIcon = document.querySelector(
-                    `.js-modal-video-volume-on-icon-${id}`);
-                const videoVolumeOffIcon = document.querySelector(
-                    `.js-modal-video-volume-off-icon-${id}`);
-
-                // Video controls
-
-                if (video) {
-
-                    if (video.tagName == 'IFRAME') {
-
-                        const player = new Vimeo.Player(video);
-
-                        // Video controls
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            player.getVolume().then(function(volume) {
-
-                                if (videoVolumeOnIcon.classList.contains(
-                                        'hidden')) {
-
-                                    player.setVolume(1);
-                                    videoVolumeOnIcon.classList.remove('hidden');
-                                    videoVolumeOffIcon.classList.add('hidden');
-
-                                } else {
-
-                                    player.setVolume(0);
-                                    videoVolumeOnIcon.classList.add('hidden');
-                                    videoVolumeOffIcon.classList.remove('hidden');
-
-                                }
-
-                            });
-
-                            event.preventDefault();
-
-                        });
-
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            player.getPaused().then(function(paused) {
-
-                                if (paused) {
-
-                                    player.play();
-                                    videoPlayIcon.classList.add('hidden');
-                                    videoPauseIcon.classList.remove('hidden');
-
-                                } else {
-
-                                    player.pause();
-                                    videoPlayIcon.classList.remove('hidden');
-                                    videoPauseIcon.classList.add('hidden');
-
-                                }
-
-                            });
-
-                            event.preventDefault();
-
-                        });
-
-                    } else {
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            if (videoVolumeOnIcon.classList.contains('hidden')) {
-
-                                video.muted = false;
-                                videoVolumeOnIcon.classList.remove('hidden');
-                                videoVolumeOffIcon.classList.add('hidden');
-
-                            } else {
-
-                                video.muted = true;
-                                videoVolumeOnIcon.classList.add('hidden');
-                                videoVolumeOffIcon.classList.remove('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            if (video.paused) {
-
-                                video.play();
-                                videoPlayIcon.classList.add('hidden');
-                                videoPauseIcon.classList.remove('hidden');
-
-                            } else {
-
-                                video.pause();
-                                videoPlayIcon.classList.remove('hidden');
-                                videoPauseIcon.classList.add('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                    }
-
                 }
-
-                this.$watch('visible', function(value) {
-
-                    if (value != false) {
-
-                        document.body.classList.add('overflow-hidden');
-
-                        // Video (Vimeo)
-
-                        if (video) {
-
-                            if (video.tagName == 'IFRAME') {
-
-                                const player = new Vimeo.Player(video);
-
-                                // Initialise video
-
-                                player.setCurrentTime(0);
-                                player.play();
-                                player.setVolume(1);
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        player.getCurrentTime().then(function(
-                                            seconds) {
-
-                                            player.getDuration().then(
-                                                function(duration) {
-
-                                                    videoProgress.style
-                                                        .width = (
-                                                            seconds /
-                                                            duration) *
-                                                        100 + '%';
-
-                                                });
-
-                                        });
-
-                                    }
-
-                                }, 100);
-
-                            } else {
-
-                                // Initialise video
-
-                                video.currentTime = 0;
-                                video.play();
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        videoProgress.style.width = (video
-                                                .currentTime / video.duration) *
-                                            100 + '%';
-
-                                    }
-
-                                }, 100);
-
-                            }
-
-                        }
-
-
-                    } else {
-
-                        document.body.classList.remove('overflow-hidden');
-                    }
-
-                });
-
-            },
-            closeModal(id) {
-
-                this.visible = false;
-
-                const video = document.querySelector('.js-modal-video-' + id);
-                const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
-
-                if (video) {
-
-                    if (video.tagName == 'IFRAME') {
-
-                        const player = new Vimeo.Player(video);
-
-                        player.pause();
-
-
-                    } else {
-
-                        video.pause();
-                        videoProgress.style.width = '0%';
-
-                    }
-                }
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('featureQuote', () => ({
-            crossBrowserClasses(id) {
-
-                const isWindows = navigator.platform.indexOf('Win') > -1;
-                const isAndroid = navigator.userAgent.toLowerCase().indexOf("android") > -1;
-
-                const elements = document.querySelectorAll(`.js-cross-browser-${id}`);
-
-                elements.forEach(element => {
-
-                    if (isWindows) {
-
-                        const windowsRemove = element.getAttribute('data-windows-remove')
-                            .split('|');
-                        const windowsAdd = element.getAttribute('data-windows-add').split(
-                            '|');
-
-                        element.classList.remove(...windowsRemove);
-                        element.classList.add(...windowsAdd);
-
-                    }
-
-                    if (isAndroid) {
-
-                        const androidRemove = element.getAttribute('data-android-remove')
-                            .split('|');
-                        const androidAdd = element.getAttribute('data-android-add').split(
-                            '|');
-
-                        element.classList.remove(...androidRemove);
-                        element.classList.add(...androidAdd);
-
-                    }
-
-                });
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('videoFile', () => ({
-            playing: true,
-            muted: true,
-            hovering: false,
-            paused: false,
-            initVideoFile(id) {
-
-                // Get elements
-
-                const video = document.querySelector(`.js-video-${id}`);
-                const videoProgress = document.querySelector(`.js-video-progress-${id}`);
-                const videoTimer = document.querySelector(`.js-video-timer-${id}`);
-
-
-                // Set initial state
-
-                this.playing = false;
-                this.muted = false;
-
-
-                // Set video progress + timer
-
-                setInterval(() => {
-
-                    if (videoProgress) {
-
-                        videoProgress.style.width = (video.currentTime / video.duration) *
-                            100 + '%';
-
-                    }
-
-                    if (videoTimer) {
-
-                        const minutes = Math.floor(video.currentTime / 60);
-                        const seconds = Math.floor(video.currentTime - minutes * 60);
-                        const minuteValue = minutes >= 10 ? minutes : '0' + minutes;
-                        const secondValue = seconds >= 10 ? seconds : '0' + seconds;
-
-                        videoTimer.innerHTML = minuteValue + ':' + secondValue;
-
-                    }
-
-                }, 10);
-
-                // Check to see if video is playing or muted
-
-                setInterval(() => {
-
-                    if (video.paused) {
-
-                        if (video.muted) {
-                            this.playing = false;
-                            this.paused = false;
-                        } else {
-                            this.playing = false;
-                            this.paused = true;
-                        }
-
-                    } else {
-                        if (!this.hovering) {
-                            this.playing = true;
-                        }
-                    }
-
-                    if (video.muted) {
-                        this.muted = true;
-                    } else {
-                        this.muted = false;
-                    }
-
-                }, 100);
-
-
-                window.addEventListener('scroll', (e) => {
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('modal414648', () => ({
+                visible: false,
+                setupModal(id) {
+
+                    // Prevent keys from interferring with the video
+
+                    navigator.mediaSession.setActionHandler('play', function () { });
+                    navigator.mediaSession.setActionHandler('pause', function () { });
+                    navigator.mediaSession.setActionHandler('seekbackward', function () { });
+                    navigator.mediaSession.setActionHandler('seekforward', function () { });
+                    navigator.mediaSession.setActionHandler('previoustrack', function () { });
+                    navigator.mediaSession.setActionHandler('nexttrack', function () { });
+
+                    // Get video elements
+
+                    const video = document.querySelector(`.js-modal-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
+
+                    const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
+                    const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
+
+                    const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
+                    const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
+
+                    const videoVolumeOnIcon = document.querySelector(
+                        `.js-modal-video-volume-on-icon-${id}`);
+                    const videoVolumeOffIcon = document.querySelector(
+                        `.js-modal-video-volume-off-icon-${id}`);
+
+                    // Video controls
 
                     if (video) {
 
-                        const videoTop = video.getBoundingClientRect().top;
-                        const videoBottom = video.getBoundingClientRect().bottom;
+                        if (video.tagName == 'IFRAME') {
 
-                        if (video.classList.contains('js-video-with-sound')) {
+                            const player = new Vimeo.Player(video);
 
-                            if (videoTop > window.innerHeight || videoBottom < 0) {
-                                video.pause();
-                                video.muted = true;
-                            }
+                            // Video controls
 
-                        }
+                            videoSound.addEventListener('click', (event) => {
 
-                    }
+                                player.getVolume().then(function (volume) {
 
-                });
-
-
-
-                video.addEventListener('ended', () => {
-
-                    if (!video.hasAttribute('loop')) {
-
-                        video.currentTime = 0;
-                        video.muted = true;
-                        videoProgress.style.width = 0;
-                        video.pause();
-
-                    }
-
-
-                });
-
-
-
-            },
-            toggleSound(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-
-                if (this.muted) {
-
-                    videos.forEach(video => {
-                        video.pause();
-                        video.muted = true;
-                    });
-
-                    video.play();
-
-                    video.muted = false;
-                    this.muted = false;
-
-                    this.$dispatch('component-cursor', {
-                        icon: 'volume-on'
-                    });
-
-                } else {
-
-                    video.muted = true;
-                    this.muted = true;
-
-                    this.$dispatch('component-cursor', {
-                        icon: 'volume-off'
-                    });
-
-                }
-
-
-            },
-            togglePreview(id, status) {
-
-                this.hovering = status;
-
-                const video = document.querySelector('.js-video-' + id);
-
-                if (this.hovering && this.muted) {
-
-                    video.currentTime = 0;
-                    video.play();
-
-                }
-
-                if (!this.hovering && this.muted) {
-
-                    video.pause();
-                    video.currentTime = 0;
-
-                }
-
-
-            },
-            togglePause(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-
-                if (this.paused) {
-
-                    videos.forEach(video => {
-                        video.pause();
-                    });
-
-                    video.play();
-                    this.paused = false;
-                    this.playing = true;
-
-                } else {
-
-                    video.pause();
-                    this.paused = true;
-                    this.playing = false;
-
-                }
-
-            },
-            toggleVideo(id) {
-
-                const video = document.querySelector('.js-video-' + id);
-                const videos = document.querySelectorAll('.js-video');
-                const videosWithVolumeControls = document.querySelectorAll(
-                    '.js-video-with-volume-controls');
-                const videosPlaying = document.querySelectorAll('.js-video-playing');
-
-                videosPlaying.forEach(video => {
-                    if (!video.muted && !video.classList.contains('js-video-with-sound')) {
-                        video.muted = true;
-                    } else {
-                        video.pause();
-                        video.muted = true;
-                        video.currentTime = 0;
-                    }
-                });
-
-                if (this.playing) {
-
-                    video.pause();
-                    video.muted = true;
-                    this.playing = false;
-                    this.hovering = false;
-
-                } else {
-
-                    videosWithVolumeControls.forEach(video => {
-                        video.pause();
-                    });
-
-                    video.currentTime = 0;
-                    video.muted = false;
-                    video.play();
-                    this.playing = true;
-                    this.hovering = false;
-
-                }
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('videoQuoteColumns', () => ({
-            isStart: true,
-            isEnd: false,
-            carousel(id) {
-
-                const carousel = new Swiper(`.js-carousel-${id}`, {
-                    slidesPerView: 1.5,
-                    cssMode: true,
-                    navigation: {
-                        nextEl: '.js-carousel-next-' + id,
-                        prevEl: '.js-carousel-prev-' + id,
-                    },
-                    breakpoints: {
-                        768: {
-                            slidesPerView: 2.5,
-                        },
-                        960: {
-                            slidesPerView: 3,
-                        },
-                        1024: {
-                            slidesPerView: 3,
-                        },
-                        1280: {
-                            slidesPerView: 4,
-                        },
-                    },
-                });
-
-                carousel.on('slideChange', () => {
-                    this.isStart = carousel.isBeginning;
-                    this.isEnd = carousel.isEnd;
-                });
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('reviews', () => ({
-            isStart: true,
-            isEnd: false,
-            carousel(id) {
-
-                const carousel = new Swiper('.js-carousel-' + id, {
-                    slidesPerView: 1.2,
-                    spaceBetween: 0,
-                    navigation: {
-                        nextEl: '.js-carousel-next-' + id,
-                        prevEl: '.js-carousel-prev-' + id,
-                    },
-                    breakpoints: {
-                        640: {
-                            slidesPerView: 1.4,
-                        },
-                        768: {
-                            slidesPerView: 1.7,
-                        },
-                        1024: {
-                            slidesPerView: 1.7,
-                            slidesOffsetBefore: 30,
-                        },
-                        1280: {
-                            slidesPerView: 2.3,
-                            slidesOffsetBefore: 30,
-                        },
-                        2100: {
-                            slidesPerView: 3.2,
-                            slidesOffsetBefore: 30,
-                        }
-                    },
-                });
-
-                carousel.on('slideChange', () => {
-                    this.isStart = carousel.isBeginning;
-                    this.isEnd = carousel.isEnd;
-                });
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('headingImageCarousel', () => ({
-            carousel(id) {
-
-                const images = document.querySelectorAll('.js-image-' + id);
-
-                const carousel = new Swiper('.js-carousel-' + id, {
-                    slidesPerView: 3,
-                    loop: true,
-                    speed: 10000,
-                    autoplay: {
-                        delay: 0,
-                    },
-                    breakpoints: {
-                        640: {
-                            slidesPerView: 5,
-                        },
-                        1024: {
-                            slidesPerView: 6,
-                        },
-                        1280: {
-                            slidesPerView: 8,
-                        },
-                        2100: {
-                            slidesPerView: 9,
-                        }
-                    },
-
-                });
-
-                window.addEventListener('resize', () => {
-
-                    clearTimeout(window.resizedFinished);
-
-                    window.resizedFinished = setTimeout(function() {
-
-                        carousel.update();
-                        carousel.autoplay.start();
-
-                    }, 50);
-
-                });
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('modal414648', () => ({
-            visible: false,
-            setupModal(id) {
-
-                // Prevent keys from interferring with the video
-
-                navigator.mediaSession.setActionHandler('play', function() {});
-                navigator.mediaSession.setActionHandler('pause', function() {});
-                navigator.mediaSession.setActionHandler('seekbackward', function() {});
-                navigator.mediaSession.setActionHandler('seekforward', function() {});
-                navigator.mediaSession.setActionHandler('previoustrack', function() {});
-                navigator.mediaSession.setActionHandler('nexttrack', function() {});
-
-                // Get video elements
-
-                const video = document.querySelector(`.js-modal-video-${id}`);
-                const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
-
-                const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
-                const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
-
-                const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
-                const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
-
-                const videoVolumeOnIcon = document.querySelector(
-                    `.js-modal-video-volume-on-icon-${id}`);
-                const videoVolumeOffIcon = document.querySelector(
-                    `.js-modal-video-volume-off-icon-${id}`);
-
-                // Video controls
-
-                if (video) {
-
-                    if (video.tagName == 'IFRAME') {
-
-                        const player = new Vimeo.Player(video);
-
-                        // Video controls
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            player.getVolume().then(function(volume) {
-
-                                if (videoVolumeOnIcon.classList.contains(
+                                    if (videoVolumeOnIcon.classList.contains(
                                         'hidden')) {
 
-                                    player.setVolume(1);
+                                        player.setVolume(1);
+                                        videoVolumeOnIcon.classList.remove('hidden');
+                                        videoVolumeOffIcon.classList.add('hidden');
+
+                                    } else {
+
+                                        player.setVolume(0);
+                                        videoVolumeOnIcon.classList.add('hidden');
+                                        videoVolumeOffIcon.classList.remove('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                            videoPlayPause.addEventListener('click', (event) => {
+
+                                player.getPaused().then(function (paused) {
+
+                                    if (paused) {
+
+                                        player.play();
+                                        videoPlayIcon.classList.add('hidden');
+                                        videoPauseIcon.classList.remove('hidden');
+
+                                    } else {
+
+                                        player.pause();
+                                        videoPlayIcon.classList.remove('hidden');
+                                        videoPauseIcon.classList.add('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                        } else {
+
+                            videoSound.addEventListener('click', (event) => {
+
+                                if (videoVolumeOnIcon.classList.contains('hidden')) {
+
+                                    video.muted = false;
                                     videoVolumeOnIcon.classList.remove('hidden');
                                     videoVolumeOffIcon.classList.add('hidden');
 
                                 } else {
 
-                                    player.setVolume(0);
+                                    video.muted = true;
                                     videoVolumeOnIcon.classList.add('hidden');
                                     videoVolumeOffIcon.classList.remove('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
 
-                            event.preventDefault();
+                            videoPlayPause.addEventListener('click', (event) => {
 
-                        });
+                                if (video.paused) {
 
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            player.getPaused().then(function(paused) {
-
-                                if (paused) {
-
-                                    player.play();
+                                    video.play();
                                     videoPlayIcon.classList.add('hidden');
                                     videoPauseIcon.classList.remove('hidden');
 
                                 } else {
 
-                                    player.pause();
+                                    video.pause();
                                     videoPlayIcon.classList.remove('hidden');
                                     videoPauseIcon.classList.add('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
-
-                            event.preventDefault();
-
-                        });
-
-                    } else {
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            if (videoVolumeOnIcon.classList.contains('hidden')) {
-
-                                video.muted = false;
-                                videoVolumeOnIcon.classList.remove('hidden');
-                                videoVolumeOffIcon.classList.add('hidden');
-
-                            } else {
-
-                                video.muted = true;
-                                videoVolumeOnIcon.classList.add('hidden');
-                                videoVolumeOffIcon.classList.remove('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            if (video.paused) {
-
-                                video.play();
-                                videoPlayIcon.classList.add('hidden');
-                                videoPauseIcon.classList.remove('hidden');
-
-                            } else {
-
-                                video.pause();
-                                videoPlayIcon.classList.remove('hidden');
-                                videoPauseIcon.classList.add('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                    }
-
-                }
-
-                this.$watch('visible', function(value) {
-
-                    if (value != false) {
-
-                        document.body.classList.add('overflow-hidden');
-
-                        // Video (Vimeo)
-
-                        if (video) {
-
-                            if (video.tagName == 'IFRAME') {
-
-                                const player = new Vimeo.Player(video);
-
-                                // Initialise video
-
-                                player.setCurrentTime(0);
-                                player.play();
-                                player.setVolume(1);
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        player.getCurrentTime().then(function(
-                                            seconds) {
-
-                                            player.getDuration().then(
-                                                function(duration) {
-
-                                                    videoProgress.style
-                                                        .width = (
-                                                            seconds /
-                                                            duration) *
-                                                        100 + '%';
-
-                                                });
-
-                                        });
-
-                                    }
-
-                                }, 100);
-
-                            } else {
-
-                                // Initialise video
-
-                                video.currentTime = 0;
-                                video.play();
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        videoProgress.style.width = (video
-                                                .currentTime / video.duration) *
-                                            100 + '%';
-
-                                    }
-
-                                }, 100);
-
-                            }
 
                         }
 
-
-                    } else {
-
-                        document.body.classList.remove('overflow-hidden');
                     }
 
-                });
+                    this.$watch('visible', function (value) {
 
-            },
-            closeModal(id) {
+                        if (value != false) {
 
-                this.visible = false;
+                            document.body.classList.add('overflow-hidden');
 
-                const video = document.querySelector('.js-modal-video-' + id);
-                const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+                            // Video (Vimeo)
 
-                if (video) {
+                            if (video) {
 
-                    if (video.tagName == 'IFRAME') {
+                                if (video.tagName == 'IFRAME') {
 
-                        const player = new Vimeo.Player(video);
+                                    const player = new Vimeo.Player(video);
 
-                        player.pause();
+                                    // Initialise video
+
+                                    player.setCurrentTime(0);
+                                    player.play();
+                                    player.setVolume(1);
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            player.getCurrentTime().then(function (
+                                                seconds) {
+
+                                                player.getDuration().then(
+                                                    function (duration) {
+
+                                                        videoProgress.style
+                                                            .width = (
+                                                                seconds /
+                                                                duration) *
+                                                            100 + '%';
+
+                                                    });
+
+                                            });
+
+                                        }
+
+                                    }, 100);
+
+                                } else {
+
+                                    // Initialise video
+
+                                    video.currentTime = 0;
+                                    video.play();
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            videoProgress.style.width = (video
+                                                .currentTime / video.duration) *
+                                                100 + '%';
+
+                                        }
+
+                                    }, 100);
+
+                                }
+
+                            }
 
 
-                    } else {
+                        } else {
 
-                        video.pause();
-                        videoProgress.style.width = '0%';
+                            document.body.classList.remove('overflow-hidden');
+                        }
 
+                    });
+
+                },
+                closeModal(id) {
+
+                    this.visible = false;
+
+                    const video = document.querySelector('.js-modal-video-' + id);
+                    const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+
+                    if (video) {
+
+                        if (video.tagName == 'IFRAME') {
+
+                            const player = new Vimeo.Player(video);
+
+                            player.pause();
+
+
+                        } else {
+
+                            video.pause();
+                            videoProgress.style.width = '0%';
+
+                        }
                     }
+
                 }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('modal167022', () => ({
+                visible: false,
+                setupModal(id) {
 
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('modal167022', () => ({
-            visible: false,
-            setupModal(id) {
+                    // Prevent keys from interferring with the video
 
-                // Prevent keys from interferring with the video
+                    navigator.mediaSession.setActionHandler('play', function () { });
+                    navigator.mediaSession.setActionHandler('pause', function () { });
+                    navigator.mediaSession.setActionHandler('seekbackward', function () { });
+                    navigator.mediaSession.setActionHandler('seekforward', function () { });
+                    navigator.mediaSession.setActionHandler('previoustrack', function () { });
+                    navigator.mediaSession.setActionHandler('nexttrack', function () { });
 
-                navigator.mediaSession.setActionHandler('play', function() {});
-                navigator.mediaSession.setActionHandler('pause', function() {});
-                navigator.mediaSession.setActionHandler('seekbackward', function() {});
-                navigator.mediaSession.setActionHandler('seekforward', function() {});
-                navigator.mediaSession.setActionHandler('previoustrack', function() {});
-                navigator.mediaSession.setActionHandler('nexttrack', function() {});
+                    // Get video elements
 
-                // Get video elements
+                    const video = document.querySelector(`.js-modal-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
 
-                const video = document.querySelector(`.js-modal-video-${id}`);
-                const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
+                    const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
+                    const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
 
-                const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
-                const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
+                    const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
+                    const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
 
-                const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
-                const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
+                    const videoVolumeOnIcon = document.querySelector(
+                        `.js-modal-video-volume-on-icon-${id}`);
+                    const videoVolumeOffIcon = document.querySelector(
+                        `.js-modal-video-volume-off-icon-${id}`);
 
-                const videoVolumeOnIcon = document.querySelector(
-                    `.js-modal-video-volume-on-icon-${id}`);
-                const videoVolumeOffIcon = document.querySelector(
-                    `.js-modal-video-volume-off-icon-${id}`);
+                    // Video controls
 
-                // Video controls
+                    if (video) {
 
-                if (video) {
+                        if (video.tagName == 'IFRAME') {
 
-                    if (video.tagName == 'IFRAME') {
+                            const player = new Vimeo.Player(video);
 
-                        const player = new Vimeo.Player(video);
+                            // Video controls
 
-                        // Video controls
+                            videoSound.addEventListener('click', (event) => {
 
-                        videoSound.addEventListener('click', (event) => {
+                                player.getVolume().then(function (volume) {
 
-                            player.getVolume().then(function(volume) {
-
-                                if (videoVolumeOnIcon.classList.contains(
+                                    if (videoVolumeOnIcon.classList.contains(
                                         'hidden')) {
 
-                                    player.setVolume(1);
+                                        player.setVolume(1);
+                                        videoVolumeOnIcon.classList.remove('hidden');
+                                        videoVolumeOffIcon.classList.add('hidden');
+
+                                    } else {
+
+                                        player.setVolume(0);
+                                        videoVolumeOnIcon.classList.add('hidden');
+                                        videoVolumeOffIcon.classList.remove('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                            videoPlayPause.addEventListener('click', (event) => {
+
+                                player.getPaused().then(function (paused) {
+
+                                    if (paused) {
+
+                                        player.play();
+                                        videoPlayIcon.classList.add('hidden');
+                                        videoPauseIcon.classList.remove('hidden');
+
+                                    } else {
+
+                                        player.pause();
+                                        videoPlayIcon.classList.remove('hidden');
+                                        videoPauseIcon.classList.add('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                        } else {
+
+                            videoSound.addEventListener('click', (event) => {
+
+                                if (videoVolumeOnIcon.classList.contains('hidden')) {
+
+                                    video.muted = false;
                                     videoVolumeOnIcon.classList.remove('hidden');
                                     videoVolumeOffIcon.classList.add('hidden');
 
                                 } else {
 
-                                    player.setVolume(0);
+                                    video.muted = true;
                                     videoVolumeOnIcon.classList.add('hidden');
                                     videoVolumeOffIcon.classList.remove('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
 
-                            event.preventDefault();
+                            videoPlayPause.addEventListener('click', (event) => {
 
-                        });
+                                if (video.paused) {
 
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            player.getPaused().then(function(paused) {
-
-                                if (paused) {
-
-                                    player.play();
+                                    video.play();
                                     videoPlayIcon.classList.add('hidden');
                                     videoPauseIcon.classList.remove('hidden');
 
                                 } else {
 
-                                    player.pause();
+                                    video.pause();
                                     videoPlayIcon.classList.remove('hidden');
                                     videoPauseIcon.classList.add('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
-
-                            event.preventDefault();
-
-                        });
-
-                    } else {
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            if (videoVolumeOnIcon.classList.contains('hidden')) {
-
-                                video.muted = false;
-                                videoVolumeOnIcon.classList.remove('hidden');
-                                videoVolumeOffIcon.classList.add('hidden');
-
-                            } else {
-
-                                video.muted = true;
-                                videoVolumeOnIcon.classList.add('hidden');
-                                videoVolumeOffIcon.classList.remove('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            if (video.paused) {
-
-                                video.play();
-                                videoPlayIcon.classList.add('hidden');
-                                videoPauseIcon.classList.remove('hidden');
-
-                            } else {
-
-                                video.pause();
-                                videoPlayIcon.classList.remove('hidden');
-                                videoPauseIcon.classList.add('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                    }
-
-                }
-
-                this.$watch('visible', function(value) {
-
-                    if (value != false) {
-
-                        document.body.classList.add('overflow-hidden');
-
-                        // Video (Vimeo)
-
-                        if (video) {
-
-                            if (video.tagName == 'IFRAME') {
-
-                                const player = new Vimeo.Player(video);
-
-                                // Initialise video
-
-                                player.setCurrentTime(0);
-                                player.play();
-                                player.setVolume(1);
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        player.getCurrentTime().then(function(
-                                            seconds) {
-
-                                            player.getDuration().then(
-                                                function(duration) {
-
-                                                    videoProgress.style
-                                                        .width = (
-                                                            seconds /
-                                                            duration) *
-                                                        100 + '%';
-
-                                                });
-
-                                        });
-
-                                    }
-
-                                }, 100);
-
-                            } else {
-
-                                // Initialise video
-
-                                video.currentTime = 0;
-                                video.play();
-
-                                // Progress bar
-
-                                setInterval(() => {
-
-                                    if (videoProgress) {
-
-                                        videoProgress.style.width = (video
-                                                .currentTime / video.duration) *
-                                            100 + '%';
-
-                                    }
-
-                                }, 100);
-
-                            }
 
                         }
 
-
-                    } else {
-
-                        document.body.classList.remove('overflow-hidden');
                     }
 
-                });
+                    this.$watch('visible', function (value) {
 
-            },
-            closeModal(id) {
+                        if (value != false) {
 
-                this.visible = false;
+                            document.body.classList.add('overflow-hidden');
 
-                const video = document.querySelector('.js-modal-video-' + id);
-                const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+                            // Video (Vimeo)
 
-                if (video) {
+                            if (video) {
 
-                    if (video.tagName == 'IFRAME') {
+                                if (video.tagName == 'IFRAME') {
 
-                        const player = new Vimeo.Player(video);
+                                    const player = new Vimeo.Player(video);
 
-                        player.pause();
+                                    // Initialise video
+
+                                    player.setCurrentTime(0);
+                                    player.play();
+                                    player.setVolume(1);
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            player.getCurrentTime().then(function (
+                                                seconds) {
+
+                                                player.getDuration().then(
+                                                    function (duration) {
+
+                                                        videoProgress.style
+                                                            .width = (
+                                                                seconds /
+                                                                duration) *
+                                                            100 + '%';
+
+                                                    });
+
+                                            });
+
+                                        }
+
+                                    }, 100);
+
+                                } else {
+
+                                    // Initialise video
+
+                                    video.currentTime = 0;
+                                    video.play();
+
+                                    // Progress bar
+
+                                    setInterval(() => {
+
+                                        if (videoProgress) {
+
+                                            videoProgress.style.width = (video
+                                                .currentTime / video.duration) *
+                                                100 + '%';
+
+                                        }
+
+                                    }, 100);
+
+                                }
+
+                            }
 
 
-                    } else {
+                        } else {
 
-                        video.pause();
-                        videoProgress.style.width = '0%';
+                            document.body.classList.remove('overflow-hidden');
+                        }
 
+                    });
+
+                },
+                closeModal(id) {
+
+                    this.visible = false;
+
+                    const video = document.querySelector('.js-modal-video-' + id);
+                    const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+
+                    if (video) {
+
+                        if (video.tagName == 'IFRAME') {
+
+                            const player = new Vimeo.Player(video);
+
+                            player.pause();
+
+
+                        } else {
+
+                            video.pause();
+                            videoProgress.style.width = '0%';
+
+                        }
                     }
+
                 }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('modal168396', () => ({
+                visible: false,
+                setupModal(id) {
 
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('modal168396', () => ({
-            visible: false,
-            setupModal(id) {
+                    // Prevent keys from interferring with the video
 
-                // Prevent keys from interferring with the video
+                    navigator.mediaSession.setActionHandler('play', function () { });
+                    navigator.mediaSession.setActionHandler('pause', function () { });
+                    navigator.mediaSession.setActionHandler('seekbackward', function () { });
+                    navigator.mediaSession.setActionHandler('seekforward', function () { });
+                    navigator.mediaSession.setActionHandler('previoustrack', function () { });
+                    navigator.mediaSession.setActionHandler('nexttrack', function () { });
 
-                navigator.mediaSession.setActionHandler('play', function() {});
-                navigator.mediaSession.setActionHandler('pause', function() {});
-                navigator.mediaSession.setActionHandler('seekbackward', function() {});
-                navigator.mediaSession.setActionHandler('seekforward', function() {});
-                navigator.mediaSession.setActionHandler('previoustrack', function() {});
-                navigator.mediaSession.setActionHandler('nexttrack', function() {});
+                    // Get video elements
 
-                // Get video elements
+                    const video = document.querySelector(`.js-modal-video-${id}`);
+                    const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
 
-                const video = document.querySelector(`.js-modal-video-${id}`);
-                const videoProgress = document.querySelector(`.js-modal-video-progress-${id}`);
+                    const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
+                    const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
 
-                const videoPlayPause = document.querySelector(`.js-modal-video-play-pause-${id}`);
-                const videoSound = document.querySelector(`.js-modal-video-sound-${id}`);
+                    const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
+                    const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
 
-                const videoPlayIcon = document.querySelector(`.js-modal-video-play-icon-${id}`);
-                const videoPauseIcon = document.querySelector(`.js-modal-video-pause-icon-${id}`);
+                    const videoVolumeOnIcon = document.querySelector(
+                        `.js-modal-video-volume-on-icon-${id}`);
+                    const videoVolumeOffIcon = document.querySelector(
+                        `.js-modal-video-volume-off-icon-${id}`);
 
-                const videoVolumeOnIcon = document.querySelector(
-                    `.js-modal-video-volume-on-icon-${id}`);
-                const videoVolumeOffIcon = document.querySelector(
-                    `.js-modal-video-volume-off-icon-${id}`);
+                    // Video controls
 
-                // Video controls
+                    if (video) {
 
-                if (video) {
+                        if (video.tagName == 'IFRAME') {
 
-                    if (video.tagName == 'IFRAME') {
+                            const player = new Vimeo.Player(video);
 
-                        const player = new Vimeo.Player(video);
+                            // Video controls
 
-                        // Video controls
+                            videoSound.addEventListener('click', (event) => {
 
-                        videoSound.addEventListener('click', (event) => {
+                                player.getVolume().then(function (volume) {
 
-                            player.getVolume().then(function(volume) {
-
-                                if (videoVolumeOnIcon.classList.contains(
+                                    if (videoVolumeOnIcon.classList.contains(
                                         'hidden')) {
 
-                                    player.setVolume(1);
+                                        player.setVolume(1);
+                                        videoVolumeOnIcon.classList.remove('hidden');
+                                        videoVolumeOffIcon.classList.add('hidden');
+
+                                    } else {
+
+                                        player.setVolume(0);
+                                        videoVolumeOnIcon.classList.add('hidden');
+                                        videoVolumeOffIcon.classList.remove('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                            videoPlayPause.addEventListener('click', (event) => {
+
+                                player.getPaused().then(function (paused) {
+
+                                    if (paused) {
+
+                                        player.play();
+                                        videoPlayIcon.classList.add('hidden');
+                                        videoPauseIcon.classList.remove('hidden');
+
+                                    } else {
+
+                                        player.pause();
+                                        videoPlayIcon.classList.remove('hidden');
+                                        videoPauseIcon.classList.add('hidden');
+
+                                    }
+
+                                });
+
+                                event.preventDefault();
+
+                            });
+
+                        } else {
+
+                            videoSound.addEventListener('click', (event) => {
+
+                                if (videoVolumeOnIcon.classList.contains('hidden')) {
+
+                                    video.muted = false;
                                     videoVolumeOnIcon.classList.remove('hidden');
                                     videoVolumeOffIcon.classList.add('hidden');
 
                                 } else {
 
-                                    player.setVolume(0);
+                                    video.muted = true;
                                     videoVolumeOnIcon.classList.add('hidden');
                                     videoVolumeOffIcon.classList.remove('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
 
-                            event.preventDefault();
+                            videoPlayPause.addEventListener('click', (event) => {
 
-                        });
+                                if (video.paused) {
 
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            player.getPaused().then(function(paused) {
-
-                                if (paused) {
-
-                                    player.play();
+                                    video.play();
                                     videoPlayIcon.classList.add('hidden');
                                     videoPauseIcon.classList.remove('hidden');
 
                                 } else {
 
-                                    player.pause();
+                                    video.pause();
                                     videoPlayIcon.classList.remove('hidden');
                                     videoPauseIcon.classList.add('hidden');
 
                                 }
 
+                                event.preventDefault();
+
                             });
 
-                            event.preventDefault();
-
-                        });
-
-                    } else {
-
-                        videoSound.addEventListener('click', (event) => {
-
-                            if (videoVolumeOnIcon.classList.contains('hidden')) {
-
-                                video.muted = false;
-                                videoVolumeOnIcon.classList.remove('hidden');
-                                videoVolumeOffIcon.classList.add('hidden');
-
-                            } else {
-
-                                video.muted = true;
-                                videoVolumeOnIcon.classList.add('hidden');
-                                videoVolumeOffIcon.classList.remove('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
-
-                        videoPlayPause.addEventListener('click', (event) => {
-
-                            if (video.paused) {
-
-                                video.play();
-                                videoPlayIcon.classList.add('hidden');
-                                videoPauseIcon.classList.remove('hidden');
-
-                            } else {
-
-                                video.pause();
-                                videoPlayIcon.classList.remove('hidden');
-                                videoPauseIcon.classList.add('hidden');
-
-                            }
-
-                            event.preventDefault();
-
-                        });
+                        }
 
                     }
 
-                }
+                    this.$watch('visible', function (value) {
 
-                this.$watch('visible', function(value) {
+                        if (value != false) {
 
-                    if (value != false) {
+                            document.body.classList.add('overflow-hidden');
 
-                        document.body.classList.add('overflow-hidden');
+                            // Video (Vimeo)
 
-                        // Video (Vimeo)
+                            if (video) {
 
-                        if (video) {
+                                if (video.tagName == 'IFRAME') {
 
-                            if (video.tagName == 'IFRAME') {
+                                    const player = new Vimeo.Player(video);
 
-                                const player = new Vimeo.Player(video);
+                                    // Initialise video
 
-                                // Initialise video
+                                    player.setCurrentTime(0);
+                                    player.play();
+                                    player.setVolume(1);
 
-                                player.setCurrentTime(0);
-                                player.play();
-                                player.setVolume(1);
+                                    // Progress bar
 
-                                // Progress bar
+                                    setInterval(() => {
 
-                                setInterval(() => {
+                                        if (videoProgress) {
 
-                                    if (videoProgress) {
+                                            player.getCurrentTime().then(function (
+                                                seconds) {
 
-                                        player.getCurrentTime().then(function(
-                                            seconds) {
+                                                player.getDuration().then(
+                                                    function (duration) {
 
-                                            player.getDuration().then(
-                                                function(duration) {
+                                                        videoProgress.style
+                                                            .width = (
+                                                                seconds /
+                                                                duration) *
+                                                            100 + '%';
 
-                                                    videoProgress.style
-                                                        .width = (
-                                                            seconds /
-                                                            duration) *
-                                                        100 + '%';
+                                                    });
 
-                                                });
+                                            });
 
-                                        });
+                                        }
 
-                                    }
+                                    }, 100);
 
-                                }, 100);
+                                } else {
 
-                            } else {
+                                    // Initialise video
 
-                                // Initialise video
+                                    video.currentTime = 0;
+                                    video.play();
 
-                                video.currentTime = 0;
-                                video.play();
+                                    // Progress bar
 
-                                // Progress bar
+                                    setInterval(() => {
 
-                                setInterval(() => {
+                                        if (videoProgress) {
 
-                                    if (videoProgress) {
-
-                                        videoProgress.style.width = (video
+                                            videoProgress.style.width = (video
                                                 .currentTime / video.duration) *
-                                            100 + '%';
+                                                100 + '%';
 
-                                    }
+                                        }
 
-                                }, 100);
+                                    }, 100);
+
+                                }
 
                             }
 
+
+                        } else {
+
+                            document.body.classList.remove('overflow-hidden');
                         }
 
+                    });
 
-                    } else {
+                },
+                closeModal(id) {
 
-                        document.body.classList.remove('overflow-hidden');
-                    }
+                    this.visible = false;
 
-                });
+                    const video = document.querySelector('.js-modal-video-' + id);
+                    const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
 
-            },
-            closeModal(id) {
+                    if (video) {
 
-                this.visible = false;
+                        if (video.tagName == 'IFRAME') {
 
-                const video = document.querySelector('.js-modal-video-' + id);
-                const videoProgress = document.querySelector('.js-modal-video-progress-' + id);
+                            const player = new Vimeo.Player(video);
 
-                if (video) {
-
-                    if (video.tagName == 'IFRAME') {
-
-                        const player = new Vimeo.Player(video);
-
-                        player.pause();
+                            player.pause();
 
 
-                    } else {
+                        } else {
 
-                        video.pause();
-                        videoProgress.style.width = '0%';
+                            video.pause();
+                            videoProgress.style.width = '0%';
 
-                    }
-                }
-
-            }
-        }))
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('pageLinksCarousel', () => ({
-            isStart: true,
-            isEnd: false,
-            carousel(id) {
-
-                const carousel = new Swiper('.js-carousel-' + id, {
-                    slidesPerView: 1.2,
-                    spaceBetween: 0,
-                    navigation: {
-                        nextEl: '.js-carousel-next-' + id,
-                        prevEl: '.js-carousel-prev-' + id,
-                    },
-                    breakpoints: {
-                        640: {
-                            slidesPerView: 1.7,
-                        },
-                        1024: {
-                            slidesPerView: 2.2,
-                        },
-                        1800: {
-                            slidesPerView: 2.5,
                         }
-                    },
-                });
+                    }
 
-                carousel.on('slideChange', () => {
-                    this.isStart = carousel.isBeginning;
-                    this.isEnd = carousel.isEnd;
-                });
-
-            }
-        }));
-    });
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('app', () => ({
-            viewportHeight: null,
-            gaEvents() {
-
-                document.querySelectorAll('a[href^="mailto"]')
-                    .forEach(element => {
-
-                        element.addEventListener('click', (event) => {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                'event': 'email_lead'
-                            });
-                        })
-
-                    });
-
-                document.querySelectorAll('a[href^="tel:"]')
-                    .forEach(element => {
-
-                        element.addEventListener('click', (event) => {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                'event': 'phone_lead'
-                            });
-                        })
-
-                    });
-
-                document.querySelectorAll('.js-social-link')
-                    .forEach(element => {
-
-                        element.addEventListener('click', (event) => {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                'event': 'social_links'
-                            });
-                        })
-
-                    });
-
-
-
-
-
-
-            },
-            baseInit() {
-
-                viewportHeight = window.innerHeight * 0.01;
-                document.documentElement.style.setProperty('--vh', `${viewportHeight}px`);
-
-                const darkMode = Cookies.get('darkMode');
-
-                if (darkMode == 'true') {
-                    document.querySelector('html').classList.add('dark');
                 }
+            }))
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('pageLinksCarousel', () => ({
+                isStart: true,
+                isEnd: false,
+                carousel(id) {
+
+                    const carousel = new Swiper('.js-carousel-' + id, {
+                        slidesPerView: 1.2,
+                        spaceBetween: 0,
+                        navigation: {
+                            nextEl: '.js-carousel-next-' + id,
+                            prevEl: '.js-carousel-prev-' + id,
+                        },
+                        breakpoints: {
+                            640: {
+                                slidesPerView: 1.7,
+                            },
+                            1024: {
+                                slidesPerView: 2.2,
+                            },
+                            1800: {
+                                slidesPerView: 2.5,
+                            }
+                        },
+                    });
+
+                    carousel.on('slideChange', () => {
+                        this.isStart = carousel.isBeginning;
+                        this.isEnd = carousel.isEnd;
+                    });
+
+                }
+            }));
+        });
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('app', () => ({
+                viewportHeight: null,
+                gaEvents() {
+
+                    document.querySelectorAll('a[href^="mailto"]')
+                        .forEach(element => {
+
+                            element.addEventListener('click', (event) => {
+                                window.dataLayer = window.dataLayer || [];
+                                window.dataLayer.push({
+                                    'event': 'email_lead'
+                                });
+                            })
+
+                        });
+
+                    document.querySelectorAll('a[href^="tel:"]')
+                        .forEach(element => {
+
+                            element.addEventListener('click', (event) => {
+                                window.dataLayer = window.dataLayer || [];
+                                window.dataLayer.push({
+                                    'event': 'phone_lead'
+                                });
+                            })
+
+                        });
+
+                    document.querySelectorAll('.js-social-link')
+                        .forEach(element => {
+
+                            element.addEventListener('click', (event) => {
+                                window.dataLayer = window.dataLayer || [];
+                                window.dataLayer.push({
+                                    'event': 'social_links'
+                                });
+                            })
+
+                        });
 
 
-            }
-        }))
-    });
+
+
+
+
+                },
+                baseInit() {
+
+                    viewportHeight = window.innerHeight * 0.01;
+                    document.documentElement.style.setProperty('--vh', `${viewportHeight}px`);
+
+                    const darkMode = Cookies.get('darkMode');
+
+                    if (darkMode == 'true') {
+                        document.querySelector('html').classList.add('dark');
+                    }
+
+
+                }
+            }))
+        });
     </script>
 </body>
 
